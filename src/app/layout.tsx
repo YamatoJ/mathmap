@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Nunito } from "next/font/google";
 import "./globals.css";
 
@@ -6,8 +6,14 @@ const sans = Nunito({ subsets: ["latin"], variable: "--font-sans" });
 const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
-  title: "MathMap",
-  description: "Sit with Ada, a calm Grade 5–6 tutor. Talk through the ideas, then open a short activity when one would help.",
+  title: "2 Sigma",
+  description: "Personal AI Math Tutor",
+  manifest: "/manifest.json",
+  themeColor: "#FAF8F3",
+};
+
+export const viewport: Viewport = {
+  themeColor: "#FAF8F3",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -1,0 +1,10 @@
+{
+  "name": "2 Sigma",
+  "short_name": "2 Sigma",
+  "start_url": "/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#FAF8F3",
+  "theme_color": "#FAF8F3",
+  "icons": [{ "src": "/tutors/ada.webp", "sizes": "384x384", "type": "image/webp" }]
+}

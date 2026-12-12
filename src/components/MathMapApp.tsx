@@ -5,11 +5,10 @@ import { useEffect, useReducer, useRef, useState } from "react";
 import { ParentPanel } from "@/components/ParentPanel";
 import { SettingsDrawer } from "@/components/SettingsDrawer";
 import { TutorConsole } from "@/components/TutorConsole";
+import { isKnownAgent, tutorById, tutorIdForAgent, type TutorId } from "@/data/tutors";
 import { diagnosticReducer } from "@/lib/adaptiveEngine";
 import { createDiagnosticState } from "@/lib/domain/initial";
-import type { AvatarMood, ConceptId } from "@/lib/domain/types";
-import { CONCEPT_IDS, isAvatarMood } from "@/lib/domain/types";
-import { DEFAULT_AGENT_ID } from "@/lib/elevenlabs";
+import { CONCEPT_IDS, WELCOME_MESSAGE, isAvatarMood, type AvatarMood, type ConceptId } from "@/lib/domain/types";
 import { loadSettings, saveSettings, type MathMapSettings } from "@/lib/settings";
 import { speakText, stopSpeaking } from "@/lib/speak";
 
@@ -38,6 +37,10 @@ function MathMapExperience() {
   const [liveError, setLiveError] = useState<string | null>(null);
   const [ttsSpeaking, setTtsSpeaking] = useState(false);
   const [pulse, setPulse] = useState(false);
+  const [tutorId, setTutorId] = useState<TutorId>(() => tutorIdForAgent(loadSettings().agentId));
+  const [paused, setPaused] = useState(false);
+  const [captionHold, setCaptionHold] = useState<string | null>(null);
+  const heldAgainst = useRef<string | null>(null);
   const mappedRef = useRef(0);
   const lockUntil = useRef(0);
   const lockId = useRef(0);
@@ -147,7 +150,20 @@ function MathMapExperience() {
     };
   }, [state.speechTick, state.lastTutorMessage, voiceMode]);
 
+  const tutor = tutorById(tutorId);
+  const caption = captionHold && heldAgainst.current === state.lastTutorMessage ? captionHold : state.lastTutorMessage;
   const displayMood: AvatarMood = voiceMode === "local" && ttsSpeaking ? "speaking" : state.avatarMood;
+
+  useEffect(() => {
+    if (!isKnownAgent(settings.agentId)) return;
+    const match = tutorIdForAgent(settings.agentId);
+    if (match !== tutorId) setTutorId(match);
+  }, [settings.agentId, tutorId]);
+
+  function pinCaption(text: string, against: string) {
+    heldAgainst.current = against;
+    setCaptionHold(text);
+  }
   const mapped = CONCEPT_IDS.filter((id) => state.concepts[id].status !== "untested").length;
 
   useEffect(() => {
@@ -161,6 +177,7 @@ function MathMapExperience() {
   }, [mapped]);
 
   function beginPractice() {
+    setPaused(false);
     setVoiceMode("local");
     if (conversation.status !== "disconnected") conversation.endSession();
     stopSpeaking();
@@ -180,10 +197,35 @@ function MathMapExperience() {
   function resetSession() {
     if (conversation.status !== "disconnected") conversation.endSession();
     stopSpeaking();
+    setPaused(false);
     dispatch({ type: "reset" });
+    pinCaption(tutor.greeting, WELCOME_MESSAGE);
     setSelected(null);
     setLiveError(null);
     setMapOpen(false);
+  }
+
+  function selectTutor(id: TutorId) {
+    if (id === tutorId) return;
+    const next = tutorById(id);
+    setTutorId(id);
+    setSettings((current) => ({ ...current, agentId: next.agentId }));
+    pinCaption(next.greeting, state.lastTutorMessage);
+    setPaused(false);
+    stopSpeaking();
+    if (conversation.status !== "disconnected") conversation.endSession();
+  }
+
+  function pauseVoice() {
+    stopSpeaking();
+    if (conversation.status !== "disconnected") conversation.endSession();
+    setPaused(true);
+  }
+
+  function endVoice() {
+    stopSpeaking();
+    if (conversation.status !== "disconnected") conversation.endSession();
+    setPaused(false);
   }
 
   function launchLesson(id: ConceptId) {
@@ -193,10 +235,13 @@ function MathMapExperience() {
   }
 
   async function startLive() {
+    const resume = paused;
+    setPaused(false);
     setLiveError(null);
     setVoiceMode("live");
     stopSpeaking();
-    const agentId = settings.agentId.trim() || DEFAULT_AGENT_ID;
+    const custom = settings.agentId.trim();
+    const agentId = custom && !isKnownAgent(custom) ? custom : tutor.agentId;
     try {
       if (!navigator.mediaDevices?.getUserMedia) {
         throw new Error("This browser cannot open a microphone. Switch to local text practice.");
@@ -205,6 +250,7 @@ function MathMapExperience() {
       stream.getTracks().forEach((track) => track.stop());
       conversation.startSession({ agentId, connectionType: "webrtc" });
     } catch (error) {
+      if (resume) setPaused(true);
       const name = error instanceof DOMException ? error.name : "";
       if (name === "NotAllowedError" || name === "PermissionDeniedError") {
         setLiveError("Microphone permission is blocked. Allow the mic, or use local text practice.");
@@ -236,12 +282,13 @@ function MathMapExperience() {
 
   return (
     <>
-      <h1 className="sr-only">MathMap</h1>
+      <h1 className="sr-only">2 Sigma</h1>
       {view === "parent" ? (
         <div className="h-dvh overflow-hidden bg-paper">
           <ParentPanel
             state={state}
             selected={selected}
+            tutorName={tutor.name}
             onSelect={setSelected}
             onLaunch={launchLesson}
             onBack={() => setView("room")}
@@ -253,10 +300,12 @@ function MathMapExperience() {
         <TutorConsole
           state={state}
           mood={displayMood}
+          tutor={tutor}
+          caption={caption}
           voiceMode={voiceMode}
           liveStatus={conversation.status}
           liveError={liveError}
-          muted={conversation.isMuted}
+          paused={paused}
           mapped={mapped}
           pulse={pulse}
           mapOpen={mapOpen}
@@ -265,10 +314,9 @@ function MathMapExperience() {
           onStartLive={() => {
             void startLive();
           }}
-          onEndLive={() => conversation.endSession()}
-          onToggleMute={() => {
-            if (conversation.status === "connected") conversation.setMuted(!conversation.isMuted);
-          }}
+          onPause={pauseVoice}
+          onEndLive={endVoice}
+          onSelectTutor={selectTutor}
           onSubmit={submitText}
           onHint={askHint}
           onBegin={beginPractice}

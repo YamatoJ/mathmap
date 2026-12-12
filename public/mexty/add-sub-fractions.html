@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Sigma: Adding & Subtracting Unlike Fractions (Grade 5-6) ~2 min</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300..900&display=swap" rel="stylesheet">
+<style>html,body{margin:0;padding:0;height:100%;background:#f9fafb;font-family:Rubik,system-ui,sans-serif}#app{min-height:100dvh}</style>
+</head><body>
+<div id="app"></div>
+<script src="./mexty-block.js"></script>
+<script>
+  // Standalone MathMap/Mexty activity: concept "add-sub-fractions". Block 6b1cd8d3129d75f06e5f51fc, props variant 6b1cec2d66670f3418a28467.
+  // Needs only ./mexty-block.js (copy it next to this file) and the public Mexty CDN bundle.
+  var PROPS = {"theme":{"primaryColor":"#FF8A3D","secondaryColor":"#6EC6FF"},"steps":[{"type":"texteImage","texteImage":{"moduleLabel":"Step","ofLabel":"of","nextText":"Next","prevText":"Back","completeCourseText":"Let's play!","sections":[{"title":"Same size slices first","paragraph":"You can only add or subtract fractions when the slices are the **same size**, that means the same denominator. 1/2 and 1/3 have different slice sizes, so we need to fix that first!"},{"title":"The 3-step recipe","paragraph":"**1.** Find a common denominator (the LCM of the bottoms: 2 and 3 → **6**).\n\n**2.** Rewrite: 1/2 = **3/6** and 1/3 = **2/6**.\n\n**3.** Add the tops, keep the bottom: 3/6 + 2/6 = **5/6**. Subtracting works the same way!"}]}},{"type":"questionChoix","questionChoix":{"eyebrow":"Quick check","title":"Spot the denominator","intro":"Pick the best answer.","shuffle":true,"questions":[{"prompt":"What is the best common denominator for **1/4** and **1/6**?","choices":[{"text":"10"},{"text":"24"},{"text":"12","correct":true},{"text":"6"}],"explanation":"The LCM of 4 and 6 is 12. Both 4 and 6 fit into 12 evenly."},{"prompt":"Sam says 1/2 + 1/3 = 2/5. What went wrong?","choices":[{"text":"Nothing, Sam is right"},{"text":"Sam added the denominators too. They must match first, and then stay the same","correct":true},{"text":"Sam should multiply the fractions"},{"text":"Sam added the wrong tops"}],"explanation":"Great detective work! The bottoms are slice sizes, so we make them match (6) and only add the tops: 3/6 + 2/6 = 5/6."}]}},{"type":"questionNombre","questionNombre":{"eyebrow":"Your turn","title":"Add and subtract","intro":"Type the missing top number.","questions":[{"prompt":"1/2 + 1/3 = ?/6. What is the top number?","answer":5,"unit":"sixths","explanation":"3/6 + 2/6 = 5/6. You did it!"},{"prompt":"3/4 − 1/2 = ?/4. Rewrite 1/2 as 2/4 first. What is the top number?","answer":1,"unit":"fourths","explanation":"3/4 − 2/4 = 1/4. Same slice size, just subtract the tops!"},{"prompt":"2/3 − 1/4 = ?/12. Rewrite as 8/12 − 3/12. What is the top number?","answer":5,"unit":"twelfths","explanation":"8/12 − 3/12 = 5/12. Nice work with unlike denominators!"}]}},{"type":"cloture","cloture":{"badgeText":"Fraction Fixer badge earned! 🧩","title":"Fraction fixer!","takeawaysTitle":"What you discovered","takeaways":["Match the denominators first (use the LCM)","Add or subtract only the tops","Keep the bottom number the same"],"nextStepsTitle":"Keep exploring","nextSteps":["Try 1/4 + 1/6","Try 5/6 − 1/3"]}}]};
+  mexty.configure({ serverUrl: "https://api.mexty.ai" });
+  mexty.loadBlock("6b1cd8d3129d75f06e5f51fc", "#app", PROPS, {
+    showLoadingIndicator: true,
+    metadata: { federationUrl: "https://content.mext.app/federation/6b0b180904ee0cf273068d57/remoteEntry.1796910078706.js", buildStatus: "success" }
+  });
+</script></body></html>
