@@ -288,6 +288,45 @@ textarea {
   70% { box-shadow: 0 0 0 12px rgba(196, 107, 74, 0); }
 }
 
+.viz-cell {
+  transition: filter 160ms ease;
+}
+
+.viz-cell:hover {
+  filter: brightness(1.12);
+}
+
+.viz-hop {
+  stroke-dasharray: 7 5;
+  animation: viz-hop 1.8s linear infinite;
+}
+
+.viz-land {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: viz-land 1.6s ease-in-out infinite;
+}
+
+.viz-sway {
+  transform-box: view-box;
+  transform-origin: 320px 168px;
+  animation: viz-sway 3.4s ease-in-out infinite;
+}
+
+@keyframes viz-hop {
+  to { stroke-dashoffset: -24; }
+}
+
+@keyframes viz-land {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+
+@keyframes viz-sway {
+  0%, 100% { transform: rotate(-0.7deg); }
+  50% { transform: rotate(0.7deg); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ada-bob,
   .ada-head,
@@ -300,7 +339,10 @@ textarea {
   .map-live-card,
   .map-count-pulse,
   .rise-in,
-  .thumb-pulse {
+  .thumb-pulse,
+  .viz-hop,
+  .viz-land,
+  .viz-sway {
     animation: none !important;
   }
 

@@ -83,7 +83,8 @@ export type DiagnosticState = {
 
 export type VisualSpec =
   | { kind: "fraction-bars"; bars: { label: string; filled: number; total: number }[] }
-  | { kind: "number-line"; min: number; max: number; ticks: number; highlights: number[] }
+  | { kind: "number-line"; min: number; max: number; ticks: number; highlights: number[]; hops?: { from: number; to: number; lane?: number }[] }
+  | { kind: "place-value"; places: string[]; rows: { digits: string[]; hot?: number }[] }
   | { kind: "area"; width: number; height: number; depth?: number; label: string }
   | { kind: "balance"; left: string; right: string }
   | { kind: "percent"; filled: number; label: string }

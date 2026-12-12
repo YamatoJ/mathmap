@@ -1,0 +1,9 @@
+{
+  "name": "2 Sigma",
+  "short_name": "2 Sigma",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#FAF8F3",
+  "theme_color": "#FAF8F3",
+  "start_url": "/"
+}
