@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #faf9f5;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, rgba(45, 212, 191, 0.16), transparent 55%),
+    radial-gradient(900px 480px at 100% 0%, rgba(99, 102, 241, 0.1), transparent 50%),
+    #faf9f5;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.ada-bob,
+.ada-head,
+.ada-eyes,
+.ada-mouth-open,
+.ada-sparkle,
+.ada-star,
+.ada-bar {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.ada-halo,
+.ada-sparkle,
+.ada-star,
+.ada-mouth-open,
+.ada-mouth-warm {
+  opacity: 0;
+}
+
+.ada-idle .ada-bob {
+  animation: ada-breath 3.4s ease-in-out infinite;
+}
+
+.ada-idle .ada-eyes {
+  animation: ada-blink 4.8s infinite;
+}
+
+.ada-listening .ada-halo {
+  opacity: 1;
+}
+
+.ada-listening .ada-head {
+  transform: translateY(-2px);
+}
+
+.ada-listening .ada-bar {
+  animation: ada-wave 0.85s ease-in-out infinite;
+}
+
+.ada-listening .ada-bar:nth-child(2) { animation-delay: 0.12s; }
+.ada-listening .ada-bar:nth-child(3) { animation-delay: 0.24s; }
+.ada-listening .ada-bar:nth-child(4) { animation-delay: 0.08s; }
+.ada-listening .ada-bar:nth-child(5) { animation-delay: 0.2s; }
+
+.ada-thinking .ada-head {
+  animation: ada-tilt 2.2s ease-in-out infinite;
+}
+
+.ada-thinking .ada-sparkle {
+  opacity: 1;
+  animation: ada-twinkle 1.5s ease-in-out infinite;
+}
+
+.ada-speaking .ada-mouth-smile,
+.ada-encouraging .ada-mouth-smile,
+.ada-celebrating .ada-mouth-smile {
+  opacity: 0;
+}
+
+.ada-speaking .ada-mouth-open {
+  opacity: 1;
+  animation: ada-talk 0.22s ease-in-out infinite;
+}
+
+.ada-encouraging .ada-mouth-warm,
+.ada-celebrating .ada-mouth-warm {
+  opacity: 1;
+}
+
+.ada-encouraging .ada-head {
+  animation: ada-nod 1.35s ease-in-out infinite;
+}
+
+.ada-celebrating .ada-bob {
+  animation: ada-bounce 0.72s ease-in-out infinite;
+}
+
+.ada-celebrating .ada-star {
+  opacity: 1;
+  animation: ada-twinkle 0.9s ease-in-out infinite;
+}
+
+.map-node circle {
+  transition: fill 420ms ease, stroke 420ms ease;
+}
+
+.map-live {
+  animation: map-pulse 1.35s ease-in-out infinite;
+}
+
+@keyframes ada-breath {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes ada-blink {
+  0%, 42%, 48%, 100% { transform: scaleY(1); }
+  45% { transform: scaleY(0.08); }
+}
+
+@keyframes ada-wave {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes ada-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-8deg); }
+}
+
+@keyframes ada-nod {
+  0%, 100% { transform: rotate(0deg); }
+  40% { transform: rotate(7deg); }
+  70% { transform: rotate(2deg); }
+}
+
+@keyframes ada-talk {
+  0%, 100% { transform: scaleY(0.4); }
+  50% { transform: scaleY(1); }
+}
+
+@keyframes ada-bounce {
+  0%, 100% { transform: translateY(0); }
+  45% { transform: translateY(-12px); }
+}
+
+@keyframes ada-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes map-pulse {
+  0%, 100% { stroke-opacity: 1; }
+  50% { stroke-opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ada-bob,
+  .ada-head,
+  .ada-eyes,
+  .ada-mouth-open,
+  .ada-sparkle,
+  .ada-star,
+  .ada-bar,
+  .map-live {
+    animation: none !important;
+  }
+}

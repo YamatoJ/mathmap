@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Factors, Multiples &amp; Common Denominators · MathMap mini-lesson</title>
+<!-- MathMap fallback mini-lesson for concept "factors-multiples". Self-contained: no external files, fonts, or network calls.
+     Swap 1-for-1 with a Mexty standalone HTML export saved at the same path. -->
+<style>:root{
+  --bg:#FAF9F5; --card:#FFFFFF; --ink:#1F2937; --muted:#5B6472; --line:#E7E3D8;
+  --teal:#0F766E; --teal-soft:#CCFBF1; --indigo:#4F46E5; --indigo-soft:#E0E7FF;
+  --emerald:#059669; --emerald-soft:#D1FAE5; --amber:#B45309; --amber-soft:#FEF3C7;
+  --rose:#BE123C; --rose-soft:#FFE4E6;
+  --shadow:0 1px 2px rgba(31,41,55,.05), 0 8px 24px rgba(31,41,55,.06);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:ui-rounded,"Nunito","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--indigo-soft);color:var(--indigo);
+  font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.mascot{width:56px;height:56px;flex:none}
+h1{font-size:1.55rem;line-height:1.2;margin:0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:.98rem}
+.steps{display:flex;gap:8px;margin:10px 0 16px;flex-wrap:wrap}
+.steps button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;
+  cursor:pointer;font-weight:600;font-size:.92rem;color:var(--muted);transition:.15s}
+.steps button[aria-current="step"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps button.done{border-color:var(--emerald);color:var(--emerald)}
+.steps button.done[aria-current="step"]{color:#fff;border-color:var(--teal)}
+.steps button.done::after{content:" ✓";color:var(--emerald)}
+.steps button.done[aria-current="step"]::after{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h2{margin:0 0 6px;font-size:1.2rem}
+.lead{margin:0 0 14px;color:var(--muted)}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 16px;cursor:pointer;
+  font-weight:700;transition:.15s;min-height:44px}
+.btn:hover:not(:disabled){border-color:var(--teal);transform:translateY(-1px)}
+.btn:focus-visible,.choice:focus-visible,.steps button:focus-visible,.chip:focus-visible{outline:3px solid var(--indigo-soft);outline-offset:2px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.indigo{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.small{padding:6px 12px;min-height:38px;font-size:.92rem}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.stage{background:#FCFBF7;border:1.5px dashed #DDD8C9;border-radius:14px;padding:14px;margin:12px 0}
+.coach{display:flex;gap:10px;align-items:flex-start;background:var(--amber-soft);border-radius:12px;padding:10px 14px;margin-top:12px}
+.coach .face{font-size:1.4rem;line-height:1.2}
+.coach p{margin:0}
+.feedback{margin-top:12px;border-radius:12px;padding:12px 14px;display:none}
+.feedback.show{display:block;animation:fade .2s ease}
+.feedback.good{background:var(--emerald-soft);color:#065F46}
+.feedback.try{background:var(--rose-soft);color:#9F1239}
+.feedback.hint{background:var(--indigo-soft);color:#3730A3}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.choice{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;cursor:pointer;font-weight:800;
+  font-size:1.2rem;min-height:56px;transition:.15s;display:flex;align-items:center;justify-content:center;gap:4px}
+.choice:hover:not(:disabled){border-color:var(--indigo);transform:translateY(-1px)}
+.choice.correct{border-color:var(--emerald);background:var(--emerald-soft)}
+.choice.wrong{border-color:#FDA4AF;background:var(--rose-soft);opacity:.8}
+.choice:disabled{cursor:default}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-weight:800}
+.frac .n{padding:0 3px 2px;border-bottom:2.5px solid currentColor}
+.frac .d{padding:2px 3px 0}
+.qtext{font-size:1.15rem;font-weight:600;margin:4px 0 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.score{font-weight:700;color:var(--teal)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid rgba(0,0,0,.08)}
+.celebrate{text-align:center;padding:10px 0;margin-top:14px;border-top:1px solid var(--line)}
+.celebrate .big{font-size:3rem}
+svg text{font-family:inherit}
+input[type=range]{accent-color:var(--teal);width:190px;height:32px}
+@media (max-width:520px){html,body{font-size:16px} h1{font-size:1.3rem} .card{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+</head>
+<body>
+<main class="wrap" data-concept="factors-multiples">
+  <header class="top">
+    <svg class="mascot" viewBox="0 0 64 64" role="img" aria-label="Ada the friendly math owl"><ellipse cx="32" cy="36" rx="22" ry="24" fill="#4F46E5"/><ellipse cx="32" cy="42" rx="14" ry="15" fill="#E0E7FF"/><circle cx="23" cy="28" r="9" fill="#fff"/><circle cx="41" cy="28" r="9" fill="#fff"/><circle cx="24" cy="29" r="4.2" fill="#1F2937"/><circle cx="40" cy="29" r="4.2" fill="#1F2937"/><circle cx="25.4" cy="27.6" r="1.4" fill="#fff"/><circle cx="41.4" cy="27.6" r="1.4" fill="#fff"/><path d="M32 33 l-4 5 h8 z" fill="#F59E0B"/><path d="M14 16 l6 6 M50 16 l-6 6" stroke="#4F46E5" stroke-width="5" stroke-linecap="round"/><path d="M25 58 l-3 4 M39 58 l3 4" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/></svg>
+    <div>
+      <span class="badge">Grade 5–6 · Number sense</span>
+      <h1>Factors, Multiples &amp; Common Denominators</h1>
+      <p class="sub">Hop through multiples to discover common multiples and the least common denominator.</p>
+    </div>
+  </header>
+  <nav class="steps" aria-label="Lesson steps">
+    <button type="button" data-step="0" aria-current="step">1 · Explore</button>
+    <button type="button" data-step="1">2 · Practice</button>
+    <button type="button" data-step="2">3 · Challenge</button>
+  </nav>
+
+  <section class="panel active" data-panel="0">
+    <div class="card">
+      <h2>Hop along the multiples!</h2>
+      <p class="lead">Pick a hopping pair. Tap <b>Hop!</b> and watch where the two hoppers land on the same number. Those are <b>common multiples</b>. The first one they share (after 0) is the <b>least common multiple</b>, and that is the <b>common denominator</b> we use to compare or add fractions.</p>
+      <div class="row" role="group" aria-label="Choose a pair">
+        <button type="button" class="chip" data-pair="3,4" aria-pressed="false">3 and 4</button>
+        <button type="button" class="chip" data-pair="4,6" aria-pressed="true">4 and 6</button>
+        <button type="button" class="chip" data-pair="3,5" aria-pressed="false">3 and 5</button>
+        <button type="button" class="chip" data-pair="2,6" aria-pressed="false">2 and 6</button>
+      </div>
+      <div class="stage">
+        <svg id="fmLine" viewBox="0 0 820 215" width="100%" role="img" aria-label="Number line showing multiples of two numbers"></svg>
+        <div class="legend">
+          <span><i style="background:#4F46E5"></i><span id="lgA">Hops of 4</span></span>
+          <span><i style="background:#0F766E"></i><span id="lgB">Hops of 6</span></span>
+          <span><i style="background:#F59E0B"></i>Common multiple</span>
+        </div>
+      </div>
+      <div class="row">
+        <button type="button" class="btn primary" id="fmHop">Hop! ➜</button>
+        <button type="button" class="btn" id="fmAll">Show all hops</button>
+        <button type="button" class="btn" id="fmReset">↺ Reset</button>
+        <span class="score" id="fmStatus" aria-live="polite"></span>
+      </div>
+
+      <h2 style="margin-top:22px">Now see it on fraction bars</h2>
+      <p class="lead">Each bar is one whole. Split them into more equal pieces until <b>both bars have the same number of pieces</b>.</p>
+      <div class="stage">
+        <svg id="fmBars" viewBox="0 0 820 190" width="100%" role="img" aria-label="Two fraction bars being split into equal pieces"></svg>
+      </div>
+      <div class="row">
+        <button type="button" class="btn indigo" id="fmSplitA">Split the top bar</button>
+        <button type="button" class="btn indigo" id="fmSplitB">Split the bottom bar</button>
+        <button type="button" class="btn" id="fmBarsReset">↺ Reset bars</button>
+      </div>
+      <div class="coach"><span class="face" aria-hidden="true">🦉</span><p id="fmCoach" aria-live="polite"></p></div>
+      <div class="nav"><span></span><button type="button" class="btn primary" data-goto="1">Next: Practice ➜</button></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="1">
+    <div class="card" id="fmQ1" data-answer="1" data-step="1"
+         data-correct="Yes! Multiples of 4 are 4, 8, 12, 16 … and multiples of 6 are 6, 12, 18 … The first number in both lists is 12, so 12 is the least common multiple."
+         data-wrong1="Not quite. List the multiples: 4, 8, 12, 16 … and 6, 12, 18 … Which number shows up in both lists first?"
+         data-wrong2="Look for the first number in both lists: 12 is 3 × 4 and 2 × 6. So the least common multiple is 12."
+         data-hint="Count by 4s: 4, 8, 12, 16. Count by 6s: 6, 12, 18. What is the smallest number in both lists?">
+      <h2>Practice: least common multiple</h2>
+      <p class="qtext">What is the <b>least common multiple</b> of 4 and 6?</p>
+      <div class="choices">
+        <button type="button" class="choice">2</button>
+        <button type="button" class="choice">12</button>
+        <button type="button" class="choice">24</button>
+        <button type="button" class="choice">10</button>
+      </div>
+      <div class="feedback" role="status" aria-live="polite"></div>
+      <div class="nav"><button type="button" class="btn small" data-hint>💡 Hint</button><button type="button" class="btn primary" data-goto="2" data-next hidden>Next: Challenge ➜</button></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="2">
+    <div class="card" id="fmQ2" data-answer="2" data-step="2"
+         data-correct="Exactly! Multiples of 3 are 3, 6, 9, 12, 15 and multiples of 5 are 5, 10, 15. They first meet at 15, so the least common denominator of thirds and fifths is 15."
+         data-wrong1="Good thinking, but check again: the least common denominator is the least common multiple of the two denominators, 3 and 5."
+         data-wrong2="Multiples of 3 are 3, 6, 9, 12, 15 and multiples of 5 are 5, 10, 15. The smallest shared one is 15."
+         data-hint="Find the least common multiple of the denominators 3 and 5. Try the '3 and 5' pair on the Explore step!">
+      <h2>Challenge: common denominators</h2>
+      <p class="qtext">What is the <b>least common denominator</b> for <span class="frac"><span class="n">2</span><span class="d">3</span></span> and <span class="frac"><span class="n">1</span><span class="d">5</span></span>?</p>
+      <div class="choices">
+        <button type="button" class="choice">8</button>
+        <button type="button" class="choice">30</button>
+        <button type="button" class="choice">15</button>
+        <button type="button" class="choice">5</button>
+      </div>
+      <div class="feedback" role="status" aria-live="polite"></div>
+      <div class="nav"><button type="button" class="btn small" data-hint>💡 Hint</button><span></span></div>
+      <div id="finish" class="celebrate" hidden>
+        <div class="big" aria-hidden="true">🎉</div>
+        <h2>Lesson complete!</h2>
+        <p class="score" id="finalScore"></p>
+        <p>You can now find common denominators by hopping through multiples. Great work!</p>
+        <button type="button" class="btn" data-goto="0">↺ Explore again</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var CONCEPT = "factors-multiples";
+var steps = Array.prototype.slice.call(document.querySelectorAll(".steps button"));
+var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+var results = {};
+function post(event, detail){
+  try { if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ source: "mathmap-lesson", conceptId: CONCEPT, event: event }, detail || {}), "*"); } catch (e) {}
+}
+function go(i){
+  panels.forEach(function(p, k){ p.classList.toggle("active", k === i); });
+  steps.forEach(function(b, k){ if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  post("step", { step: i });
+  try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+}
+steps.forEach(function(b){ b.addEventListener("click", function(){ go(+b.dataset.step); }); });
+document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click", function(){ go(+b.dataset.goto); }); });
+function fb(el, kind, html){ el.className = "feedback show " + kind; el.innerHTML = html; }
+function markDone(step){ steps.forEach(function(b){ if (+b.dataset.step === step) b.classList.add("done"); }); }
+function checkDone(){
+  var ids = Object.keys(results);
+  if (ids.length < 2) return;
+  var score = ids.filter(function(k){ return results[k]; }).length;
+  var s = document.getElementById("finalScore");
+  if (s) s.textContent = score + " of 2 solved on the first try";
+  var fin = document.getElementById("finish");
+  if (fin && fin.hidden){ fin.hidden = false; post("completed", { score: score, total: 2 }); }
+}
+function revealNext(box){ var nx = box.querySelector("[data-next]"); if (nx) nx.hidden = false; }
+// Multiple-choice guided question. data-answer holds the correct index.
+function setupChoice(qid){
+  var box = document.getElementById(qid);
+  var answer = +box.dataset.answer;
+  var choices = Array.prototype.slice.call(box.querySelectorAll(".choice"));
+  var out = box.querySelector(".feedback");
+  var hintBtn = box.querySelector("[data-hint]");
+  var tries = 0, solved = false;
+  choices.forEach(function(c, i){
+    c.addEventListener("click", function(){
+      if (solved) return;
+      if (i === answer){
+        solved = true;
+        c.classList.add("correct");
+        choices.forEach(function(x){ x.disabled = true; });
+        var first = tries === 0;
+        results[qid] = first;
+        fb(out, "good", (first ? "🌟 " : "✅ ") + box.dataset.correct + (first ? "" : " You kept going — that is how mathematicians work!"));
+        markDone(+box.dataset.step);
+        revealNext(box);
+        post("answer", { question: qid, correct: true, firstTry: first });
+        checkDone();
+      } else {
+        tries++;
+        c.classList.add("wrong"); c.disabled = true;
+        if (tries === 1) fb(out, "try", "💪 " + box.dataset.wrong1);
+        else {
+          fb(out, "hint", "🔎 " + box.dataset.wrong2);
+          choices.forEach(function(x, k){ if (k === answer) x.classList.add("correct"); x.disabled = true; });
+          solved = true; results[qid] = false;
+          revealNext(box);
+          post("answer", { question: qid, correct: false, firstTry: false });
+          checkDone();
+        }
+      }
+    });
+  });
+  if (hintBtn) hintBtn.addEventListener("click", function(){ if (!solved) fb(out, "hint", "💡 " + box.dataset.hint); });
+}
+
+var A = 4, B = 6, hopA = 0, hopB = 0, MAXHOP = 5;
+var splitA = 1, splitB = 1;
+var line = document.getElementById("fmLine");
+var bars = document.getElementById("fmBars");
+var status = document.getElementById("fmStatus");
+var coach = document.getElementById("fmCoach");
+function nth(n){ return ({ 2: "halves", 3: "thirds", 4: "fourths", 5: "fifths", 6: "sixths", 8: "eighths", 9: "ninths", 10: "tenths", 12: "twelfths", 15: "fifteenths", 16: "sixteenths", 18: "eighteenths", 20: "twentieths", 24: "twenty-fourths", 25: "twenty-fifths", 30: "thirtieths", 36: "thirty-sixths" })[n] || (n + "ths"); }
+function maxN(){ return Math.max(A, B) * MAXHOP; }
+function lcm(a, b){ var x = a, y = b; while (y) { var t = y; y = x % y; x = t; } return a * b / x; }
+function drawLine(){
+  var M = maxN(), x0 = 30, x1 = 790, y = 118;
+  function X(n){ return x0 + (x1 - x0) * n / M; }
+  var s = '<line x1="' + x0 + '" y1="' + y + '" x2="' + (x1 + 10) + '" y2="' + y + '" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>';
+  var step = M > 20 ? 2 : 1;
+  for (var n = 0; n <= M; n++){
+    if (n % step === 0) {
+      s += '<line x1="' + X(n) + '" y1="' + (y - 7) + '" x2="' + X(n) + '" y2="' + (y + 7) + '" stroke="#9CA3AF" stroke-width="2"/>';
+      s += '<text x="' + X(n) + '" y="' + (y + 28) + '" text-anchor="middle" font-size="14" fill="#5B6472">' + n + '</text>';
+    }
+  }
+  for (var k = 1; k <= hopA; k++){
+    var xa = X((k - 1) * A), xb = X(k * A), h = Math.min(62, (xb - xa) * 0.8);
+    s += '<path d="M' + xa + ' ' + y + ' Q' + ((xa + xb) / 2) + ' ' + (y - h) + ' ' + xb + ' ' + y + '" fill="none" stroke="#4F46E5" stroke-width="3"/>';
+  }
+  for (var m = 1; m <= hopB; m++){
+    var xc = X((m - 1) * B), xd = X(m * B), h2 = Math.min(50, (xd - xc) * 0.6);
+    s += '<path d="M' + xc + ' ' + y + ' Q' + ((xc + xd) / 2) + ' ' + (y + h2) + ' ' + xd + ' ' + y + '" fill="none" stroke="#0F766E" stroke-width="3"/>';
+  }
+  var L = lcm(A, B);
+  for (var p = 0; p <= M; p++){
+    var inA = p % A === 0 && p / A <= hopA, inB = p % B === 0 && p / B <= hopB;
+    if (!inA && !inB) continue;
+    var common = inA && inB && p > 0;
+    s += '<circle cx="' + X(p) + '" cy="' + y + '" r="' + (common ? 11 : 7) + '" fill="' + (common ? "#F59E0B" : inA ? "#4F46E5" : "#0F766E") + '" stroke="#fff" stroke-width="2"/>';
+    if (common && p === L) {
+      s += '<text x="' + X(p) + '" y="18" text-anchor="middle" font-size="16" font-weight="800" fill="#B45309">LCM = ' + p + '</text>';
+      s += '<line x1="' + X(p) + '" y1="24" x2="' + X(p) + '" y2="' + (y - 14) + '" stroke="#B45309" stroke-width="2" stroke-dasharray="4 3"/>';
+    }
+  }
+  line.innerHTML = s;
+  var doneA = hopA * A >= L, doneB = hopB * B >= L;
+  if (hopA === 0 && hopB === 0) status.textContent = "Press Hop! to start.";
+  else if (doneA && doneB) status.textContent = "They meet at " + L + "! The least common multiple of " + A + " and " + B + " is " + L + ".";
+  else status.textContent = "Hopper " + A + " is at " + (hopA * A) + " · Hopper " + B + " is at " + (hopB * B);
+  document.getElementById("lgA").textContent = "Hops of " + A;
+  document.getElementById("lgB").textContent = "Hops of " + B;
+}
+function drawBars(){
+  var pa = A * splitA, pb = B * splitB, x0 = 110, w = 690, out = "";
+  function bar(parts, y, label, color){
+    var s = '<text x="95" y="' + (y + 32) + '" text-anchor="end" font-size="17" font-weight="800" fill="' + color + '">' + parts + (parts === 1 ? ' piece' : ' pieces') + '</text>';
+    s += '<text x="' + x0 + '" y="' + (y - 8) + '" font-size="14" fill="#5B6472">' + parts + ' equal piece' + (parts === 1 ? '' : 's') + '</text>';
+    for (var i = 0; i < parts; i++){
+      s += '<rect x="' + (x0 + w * i / parts) + '" y="' + y + '" width="' + (w / parts) + '" height="52" fill="' + color + '" fill-opacity="' + (i === 0 ? 0.45 : 0.08) + '" stroke="' + color + '" stroke-width="2"/>';
+    }
+    return s;
+  }
+  out += bar(pa, 34, A + "ths", "#4F46E5");
+  out += bar(pb, 122, B + "ths", "#0F766E");
+  bars.innerHTML = out;
+  var L = lcm(A, B);
+  if (pa === pb){
+    coach.innerHTML = "🎉 Both bars now have <b>" + pa + " equal pieces</b>! So " + nth(A) + " and " + nth(B) + " can both be written as " + nth(pa) + ". " +
+      (pa === L ? "<b>" + L + "</b> is the <b>least common denominator</b>." : "You could use fewer pieces: the least common denominator is <b>" + L + "</b>.");
+  } else {
+    coach.innerHTML = "The top bar has <b>" + pa + "</b> piece" + (pa === 1 ? "" : "s") + " and the bottom bar has <b>" + pb + "</b>. Each tap on “Split the top bar” adds " + A + " pieces to it, and each tap on “Split the bottom bar” adds " + B + " pieces to it. Keep going until they match!";
+  }
+}
+document.getElementById("fmHop").addEventListener("click", function(){
+  if (hopA < MAXHOP) hopA++;
+  if (hopB < MAXHOP) hopB++;
+  drawLine();
+});
+document.getElementById("fmAll").addEventListener("click", function(){ hopA = MAXHOP; hopB = MAXHOP; drawLine(); });
+document.getElementById("fmReset").addEventListener("click", function(){ hopA = 0; hopB = 0; drawLine(); });
+document.getElementById("fmSplitA").addEventListener("click", function(){ if (splitA < 6) splitA++; drawBars(); });
+document.getElementById("fmSplitB").addEventListener("click", function(){ if (splitB < 6) splitB++; drawBars(); });
+document.getElementById("fmBarsReset").addEventListener("click", function(){ splitA = 1; splitB = 1; drawBars(); });
+document.querySelectorAll("[data-pair]").forEach(function(c){
+  c.addEventListener("click", function(){
+    var p = c.dataset.pair.split(",").map(Number); A = p[0]; B = p[1];
+    document.querySelectorAll("[data-pair]").forEach(function(x){ x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+    hopA = 0; hopB = 0; splitA = 1; splitB = 1; drawLine(); drawBars();
+  });
+});
+setupChoice("fmQ1"); setupChoice("fmQ2");
+drawLine(); drawBars();
+
+post("ready", {});
+})();
+</script>
+</body>
+</html>
