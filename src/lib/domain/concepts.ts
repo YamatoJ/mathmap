@@ -110,30 +110,39 @@ export const CONCEPTS: Record<ConceptId, ConceptMeta> = {
 };
 
 export const STATUS_LABEL: Record<MasteryStatus, string> = {
-  untested: "Untested",
-  in_progress: "In progress",
-  mastered: "Mastered",
-  inferred_mastered: "Inferred",
-  developing: "Developing",
-  root_gap: "Root gap",
+  untested: "Not yet",
+  in_progress: "With Ada",
+  mastered: "Solid",
+  inferred_mastered: "In place",
+  developing: "Building",
+  root_gap: "Start here",
 };
 
 export const STATUS_FILL: Record<MasteryStatus, string> = {
-  untested: "#E7E5E4",
-  in_progress: "#4F46E5",
-  mastered: "#059669",
-  inferred_mastered: "#99F6E4",
-  developing: "#F59E0B",
-  root_gap: "#E07A5F",
+  untested: "#E4DDD2",
+  in_progress: "#E0A14A",
+  mastered: "#6E8B74",
+  inferred_mastered: "#B7CDB8",
+  developing: "#E8C27A",
+  root_gap: "#E08B78",
 };
 
 export const STATUS_INK: Record<MasteryStatus, string> = {
-  untested: "#44403C",
-  in_progress: "#FFFFFF",
+  untested: "#6F675F",
+  in_progress: "#4A3214",
   mastered: "#FFFFFF",
-  inferred_mastered: "#134E4A",
-  developing: "#FFFFFF",
-  root_gap: "#FFFFFF",
+  inferred_mastered: "#2C4333",
+  developing: "#4A3214",
+  root_gap: "#4A2420",
+};
+
+export const STATUS_TONE: Record<MasteryStatus, string> = {
+  untested: "bg-[#F7F3EC] text-[#6F675F]",
+  in_progress: "bg-[#FFF6E8] text-[#6A4A16]",
+  mastered: "bg-[#E7F0E4] text-[#2C4333]",
+  inferred_mastered: "bg-[#F3F7F2] text-[#3E5A46]",
+  developing: "bg-[#FBF1DC] text-[#6A4A16]",
+  root_gap: "bg-[#FBECEA] text-[#7A3E36]",
 };
 
 export function conceptTitle(id: ConceptId): string {

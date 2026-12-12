@@ -34,8 +34,8 @@ function ShadeBar({ total, goal, caption }: { total: number; goal: number; capti
   const [filled, setFilled] = useState(0);
   const [checked, setChecked] = useState<boolean | null>(null);
   return (
-    <div className="rounded-2xl bg-[#F4F1EA] p-4">
-      <p className="mb-3 font-semibold text-teal-900">{caption}</p>
+    <div className="rounded-2xl bg-sand p-4">
+      <p className="mb-3 font-semibold text-ink">{caption}</p>
       <div className="flex gap-1.5">
         {Array.from({ length: total }, (_, index) => (
           <button
@@ -46,7 +46,7 @@ function ShadeBar({ total, goal, caption }: { total: number; goal: number; capti
               setFilled(index + 1 === filled ? index : index + 1);
               setChecked(null);
             }}
-            className={`h-12 flex-1 rounded-lg ${index < filled ? "bg-teal-700" : "bg-white"}`}
+            className={`h-12 flex-1 rounded-lg ${index < filled ? "bg-clay" : "bg-white"}`}
           />
         ))}
       </div>
@@ -60,8 +60,8 @@ function ShadeGrid({ cols, rows, goal, caption }: { cols: number; rows: number; 
   const [checked, setChecked] = useState<boolean | null>(null);
   const count = on.filter(Boolean).length;
   return (
-    <div className="rounded-2xl bg-[#F4F1EA] p-4">
-      <p className="mb-3 font-semibold text-teal-900">{caption}</p>
+    <div className="rounded-2xl bg-sand p-4">
+      <p className="mb-3 font-semibold text-ink">{caption}</p>
       <div className="grid gap-1.5" style={{ gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))` }}>
         {on.map((cell, index) => (
           <button
@@ -72,7 +72,7 @@ function ShadeGrid({ cols, rows, goal, caption }: { cols: number; rows: number; 
               setOn((current) => current.map((value, cellIndex) => (cellIndex === index ? !value : value)));
               setChecked(null);
             }}
-            className={`h-10 rounded-md ${cell ? "bg-teal-700" : "bg-white"}`}
+            className={`h-10 rounded-md ${cell ? "bg-clay" : "bg-white"}`}
           />
         ))}
       </div>
@@ -84,8 +84,8 @@ function ShadeGrid({ cols, rows, goal, caption }: { cols: number; rows: number; 
 function ChoiceTiles({ caption, options }: { caption: string; options: { label: string; correct: boolean }[] }) {
   const [picked, setPicked] = useState<number | null>(null);
   return (
-    <div className="rounded-2xl bg-[#F4F1EA] p-4">
-      <p className="mb-3 font-semibold text-teal-900">{caption}</p>
+    <div className="rounded-2xl bg-sand p-4">
+      <p className="mb-3 font-semibold text-ink">{caption}</p>
       <div className="flex flex-wrap gap-2">
         {options.map((option, index) => {
           const chosen = picked === index;
@@ -140,7 +140,7 @@ function PracticeStep({
           className="min-w-0 flex-1 rounded-xl border border-stone-200 px-3 py-2"
           aria-label={prompt}
         />
-        <button type="submit" className="rounded-xl bg-teal-700 px-3 py-2 font-semibold text-white">
+        <button type="submit" className="rounded-xl bg-clay px-3 py-2 font-semibold text-white">
           Check
         </button>
       </div>
@@ -163,7 +163,7 @@ function CheckRow({
 }) {
   return (
     <div className="mt-3">
-      <button type="button" onClick={onCheck} className="rounded-xl bg-indigo-700 px-3 py-2 text-sm font-semibold text-white">
+      <button type="button" onClick={onCheck} className="rounded-xl bg-clay px-3 py-2 text-sm font-semibold text-white">
         Check the picture
       </button>
       {checked === true && <p className="mt-2 text-sm text-emerald-700">{success}</p>}

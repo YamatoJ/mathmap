@@ -319,7 +319,7 @@ function connectLive(state: DiagnosticState): DiagnosticState {
       ...state,
       phase: "in_session",
       avatarMood: "listening",
-      lastTutorMessage: "I'm here with you. Talk through the idea, and I'll light the map as we go.",
+      lastTutorMessage: "I'm here. Whenever you're ready, just talk. I'll listen.",
     };
   }
   return { ...state, avatarMood: "listening" };

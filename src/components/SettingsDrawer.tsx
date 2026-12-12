@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CONCEPT_IDS } from "@/lib/domain/types";
 import { conceptTitle } from "@/lib/domain/concepts";
 import { DEFAULT_AGENT_ID, DEFAULT_MODEL_ID, DEFAULT_VOICE_ID, DEFAULT_VOICE_NAME } from "@/lib/elevenlabs";
@@ -8,28 +8,43 @@ import type { MathMapSettings } from "@/lib/settings";
 
 export function SettingsDrawer({
   settings,
+  focus = "agent",
   onChange,
   onClose,
 }: {
   settings: MathMapSettings;
+  focus?: "agent" | "mexty";
   onChange: (settings: MathMapSettings) => void;
   onClose: () => void;
 }) {
   const [showKey, setShowKey] = useState(false);
+  const mextyRef = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    if (focus === "mexty" && mextyRef.current) mextyRef.current.open = true;
+    const id = focus === "mexty" ? "mexty-links" : "agent-id";
+    document.getElementById(id)?.scrollIntoView({ block: "center" });
+    if (focus === "agent") document.getElementById("agent-id")?.focus();
+  }, [focus]);
+  useEffect(() => {
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") onClose();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
   return (
-    <div className="fixed inset-0 z-40 flex justify-end bg-stone-900/30" role="presentation" onClick={onClose}>
+    <div className="fixed inset-0 z-40 flex justify-end bg-[#26231F]/25" role="presentation" onClick={onClose}>
       <aside
         role="dialog"
         aria-labelledby="settings-title"
-        className="h-full w-full max-w-md overflow-y-auto bg-[#FAF9F5] p-5 shadow-2xl"
+        className="h-full w-full max-w-md overflow-y-auto bg-paper p-5 shadow-card"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-teal-700">Demo setup</p>
-            <h2 id="settings-title" className="font-display text-3xl">Settings</h2>
+            <h2 id="settings-title" className="font-display text-3xl text-ink">Quiet settings</h2>
           </div>
-          <button type="button" onClick={onClose} className="rounded-full bg-white px-3 py-1.5 text-sm font-bold shadow-sm">
+          <button type="button" onClick={onClose} className="rounded-full bg-white px-3 py-1.5 text-sm font-semibold shadow-soft">
             Done
           </button>
         </div>
@@ -72,9 +87,10 @@ export function SettingsDrawer({
         </label>
         <p className="mt-1 text-xs text-stone-400">Default {DEFAULT_MODEL_ID}</p>
 
-        <label className="mt-4 block text-sm font-bold text-stone-700">
-          Conversational agent ID
+        <label className="mt-4 block text-sm font-bold text-stone-700" htmlFor="agent-id">
+          ElevenLabs Agent ID
           <input
+            id="agent-id"
             value={settings.agentId}
             onChange={(event) => onChange({ ...settings, agentId: event.target.value })}
             className="mt-1 w-full rounded-2xl border border-stone-200 px-3 py-2 font-mono text-sm font-normal"
@@ -82,8 +98,8 @@ export function SettingsDrawer({
         </label>
         <p className="mt-1 text-xs text-stone-400">Public agent, prefilled as {DEFAULT_AGENT_ID}</p>
 
-        <details className="mt-6">
-          <summary className="cursor-pointer text-sm font-bold text-stone-700">Open in Mexty</summary>
+        <details id="mexty-links" ref={mextyRef} className="mt-6">
+          <summary className="cursor-pointer text-sm font-bold text-stone-700">Mexty link</summary>
           <p className="mt-2 text-xs font-normal text-stone-500">
             Optional. Paste a live Mexty workspace or block URL. The lesson stays in MathMap, and the modal adds an Open in Mexty link for the pitch.
           </p>

@@ -4,15 +4,16 @@
 
 :root {
   color-scheme: light;
-  background: #faf9f5;
+  background: #faf8f3;
 }
 
 body {
   min-height: 100vh;
+  color: #26231f;
   background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(45, 212, 191, 0.16), transparent 55%),
-    radial-gradient(900px 480px at 100% 0%, rgba(99, 102, 241, 0.1), transparent 50%),
-    #faf9f5;
+    radial-gradient(980px 460px at 50% -12%, rgba(224, 161, 74, 0.16), transparent 62%),
+    radial-gradient(720px 420px at 100% 100%, rgba(196, 107, 74, 0.08), transparent 55%),
+    #faf8f3;
 }
 
 button,
@@ -21,18 +22,25 @@ textarea {
   font: inherit;
 }
 
+::selection {
+  background: #f3d7c8;
+}
+
+:focus-visible {
+  outline: 2px solid #c46b4a;
+  outline-offset: 3px;
+}
+
 .ada-bob,
 .ada-head,
 .ada-eyes,
 .ada-mouth-open,
 .ada-sparkle,
-.ada-star,
-.ada-bar {
+.ada-star {
   transform-box: fill-box;
   transform-origin: center;
 }
 
-.ada-halo,
 .ada-sparkle,
 .ada-star,
 .ada-mouth-open,
@@ -40,30 +48,40 @@ textarea {
   opacity: 0;
 }
 
-.ada-idle .ada-bob {
-  animation: ada-breath 3.4s ease-in-out infinite;
+.ada-mouth-smile,
+.ada-mouth-warm,
+.ada-mouth-open,
+.ada-sparkle,
+.ada-star {
+  transition: opacity 320ms ease;
 }
 
-.ada-idle .ada-eyes {
-  animation: ada-blink 4.8s infinite;
+.ada-head {
+  transition: transform 420ms ease;
 }
 
-.ada-listening .ada-halo {
+.ada-eyes {
+  animation: ada-blink 5.1s infinite;
+}
+
+.ada-idle .ada-bob,
+.ada-happy .ada-bob,
+.ada-listening .ada-bob,
+.ada-encouraging .ada-bob {
+  animation: ada-breath 3.6s ease-in-out infinite;
+}
+
+.ada-happy .ada-mouth-smile {
+  opacity: 0;
+}
+
+.ada-happy .ada-mouth-warm {
   opacity: 1;
 }
 
 .ada-listening .ada-head {
   transform: translateY(-2px);
 }
-
-.ada-listening .ada-bar {
-  animation: ada-wave 0.85s ease-in-out infinite;
-}
-
-.ada-listening .ada-bar:nth-child(2) { animation-delay: 0.12s; }
-.ada-listening .ada-bar:nth-child(3) { animation-delay: 0.24s; }
-.ada-listening .ada-bar:nth-child(4) { animation-delay: 0.08s; }
-.ada-listening .ada-bar:nth-child(5) { animation-delay: 0.2s; }
 
 .ada-thinking .ada-head {
   animation: ada-tilt 2.2s ease-in-out infinite;
@@ -76,7 +94,8 @@ textarea {
 
 .ada-speaking .ada-mouth-smile,
 .ada-encouraging .ada-mouth-smile,
-.ada-celebrating .ada-mouth-smile {
+.ada-celebrating .ada-mouth-smile,
+.ada-happy .ada-mouth-smile {
   opacity: 0;
 }
 
@@ -86,7 +105,8 @@ textarea {
 }
 
 .ada-encouraging .ada-mouth-warm,
-.ada-celebrating .ada-mouth-warm {
+.ada-celebrating .ada-mouth-warm,
+.ada-happy .ada-mouth-warm {
   opacity: 1;
 }
 
@@ -103,22 +123,112 @@ textarea {
   animation: ada-twinkle 0.9s ease-in-out infinite;
 }
 
-.map-node circle {
-  transition: fill 420ms ease, stroke 420ms ease;
+.ada-stage {
+  position: relative;
 }
 
-.map-live {
-  animation: map-pulse 1.35s ease-in-out infinite;
+.ada-turn {
+  transform: perspective(800px) rotateY(-16deg);
+  transform-origin: 58% 78%;
+}
+
+.thumb-pulse {
+  animation: thumb-pulse 1.8s ease-in-out infinite;
+}
+
+.thumb-size {
+  width: clamp(3rem, 11dvh, 3.5rem);
+  height: clamp(3rem, 11dvh, 3.5rem);
+}
+
+.ada-ring {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 999px;
+  border: 1.5px solid rgba(196, 107, 74, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.72);
+}
+
+.ada-stage[data-voice="on"] .ada-ring {
+  animation: ada-ring 2.5s ease-out infinite;
+}
+
+.ada-stage[data-voice="on"] .ada-ring:nth-child(2) {
+  animation-delay: 0.8s;
+}
+
+.ada-stage[data-voice="on"] .ada-ring:nth-child(3) {
+  animation-delay: 1.6s;
+}
+
+.ada-voice {
+  position: absolute;
+  right: 0;
+  bottom: 7%;
+  left: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  height: 28px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ada-voice span {
+  width: 5px;
+  height: 8px;
+  border-radius: 999px;
+  background: #c46b4a;
+  transform-origin: center bottom;
+}
+
+.ada-stage[data-voice="on"] .ada-voice {
+  opacity: 1;
+}
+
+.ada-stage[data-voice="on"] .ada-voice span {
+  animation: ada-wave 0.9s ease-in-out infinite;
+}
+
+.ada-stage[data-voice="on"] .ada-voice span:nth-child(2) { animation-delay: 0.12s; }
+.ada-stage[data-voice="on"] .ada-voice span:nth-child(3) { animation-delay: 0.24s; }
+.ada-stage[data-voice="on"] .ada-voice span:nth-child(4) { animation-delay: 0.08s; }
+.ada-stage[data-voice="on"] .ada-voice span:nth-child(5) { animation-delay: 0.18s; }
+
+.notebook {
+  background:
+    linear-gradient(#e7b2a4, #e7b2a4) 1.35rem 0 / 1px 100% no-repeat,
+    #fffdf8;
+  padding-left: 2.15rem;
+}
+
+.map-live-card {
+  animation: card-glow 1.7s ease-in-out infinite;
+}
+
+.map-count-pulse {
+  animation: count-pop 1.15s ease;
+}
+
+.rise-in,
+.stage-morph {
+  animation: rise-in 420ms ease;
 }
 
 @keyframes ada-breath {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-4px); }
+  50% { transform: translateY(-5px); }
 }
 
 @keyframes ada-blink {
-  0%, 42%, 48%, 100% { transform: scaleY(1); }
-  45% { transform: scaleY(0.08); }
+  0%, 42%, 48%, 92%, 96%, 100% { transform: scaleY(1); }
+  45%, 94% { transform: scaleY(0.08); }
 }
 
 @keyframes ada-wave {
@@ -138,7 +248,7 @@ textarea {
 }
 
 @keyframes ada-talk {
-  0%, 100% { transform: scaleY(0.4); }
+  0%, 100% { transform: scaleY(0.45); }
   50% { transform: scaleY(1); }
 }
 
@@ -152,9 +262,30 @@ textarea {
   50% { opacity: 1; transform: scale(1.15); }
 }
 
-@keyframes map-pulse {
-  0%, 100% { stroke-opacity: 1; }
-  50% { stroke-opacity: 0.25; }
+@keyframes ada-ring {
+  0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.72); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.24); }
+}
+
+@keyframes card-glow {
+  0%, 100% { box-shadow: 0 12px 30px -20px rgba(224, 161, 74, 0.45); }
+  50% { box-shadow: 0 0 0 6px rgba(224, 161, 74, 0.16), 0 12px 30px -18px rgba(224, 161, 74, 0.4); }
+}
+
+@keyframes count-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.08); background: #f6ddb6; }
+  100% { transform: scale(1); }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes thumb-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196, 107, 74, 0.42); }
+  70% { box-shadow: 0 0 0 12px rgba(196, 107, 74, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -164,8 +295,21 @@ textarea {
   .ada-mouth-open,
   .ada-sparkle,
   .ada-star,
-  .ada-bar,
-  .map-live {
+  .ada-ring,
+  .ada-voice span,
+  .map-live-card,
+  .map-count-pulse,
+  .rise-in,
+  .thumb-pulse {
     animation: none !important;
+  }
+
+  .ada-stage[data-voice="on"] .ada-ring {
+    opacity: 0.35;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+
+  .ada-stage[data-voice="on"] .ada-voice {
+    opacity: 1;
   }
 }

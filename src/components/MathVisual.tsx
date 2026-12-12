@@ -1,9 +1,9 @@
 import type { VisualSpec } from "@/lib/domain/types";
 
-export function MathVisual({ visual }: { visual: VisualSpec }) {
+export function MathVisual({ visual, className = "" }: { visual: VisualSpec; className?: string }) {
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#F4F1EA] px-3 py-3">
-      <svg viewBox="0 0 360 150" className="h-36 w-full" role="img">
+    <div className={`overflow-hidden rounded-2xl bg-[#F4EFE6] px-2 py-1 ${className}`}>
+      <svg viewBox="0 0 360 150" className="h-full w-full" role="img">
         {visual.kind === "fraction-bars" && <FractionBars visual={visual} />}
         {visual.kind === "number-line" && <NumberLine visual={visual} />}
         {visual.kind === "area" && <AreaBox visual={visual} />}
@@ -33,7 +33,7 @@ function FractionBars({ visual }: { visual: Extract<VisualSpec, { kind: "fractio
                 width={Math.max(width - 3, 2)}
                 height="32"
                 rx="6"
-                fill={piece < bar.filled ? "#0F766E" : "#E7E5E4"}
+                fill={piece < bar.filled ? "#6E8B74" : "#E7E1D6"}
               />
             ))}
           </g>
@@ -83,8 +83,8 @@ function AreaBox({ visual }: { visual: Extract<VisualSpec, { kind: "area" }> }) 
             width="24"
             height="18"
             rx="3"
-            fill="#99F6E4"
-            stroke="#0F766E"
+            fill="#C5D5C6"
+            stroke="#6E8B74"
           />
         )),
       )}
@@ -102,8 +102,8 @@ function Balance({ visual }: { visual: Extract<VisualSpec, { kind: "balance" }> 
       <polygon points="180,46 168,78 192,78" fill="#44403C" />
       <line x1="70" y1="78" x2="290" y2="78" stroke="#44403C" strokeWidth="4" strokeLinecap="round" />
       <line x1="180" y1="78" x2="180" y2="128" stroke="#44403C" strokeWidth="4" />
-      <path d="M70 78c0 22 36 22 36 0" fill="none" stroke="#0F766E" strokeWidth="3" />
-      <path d="M254 78c0 22 36 22 36 0" fill="none" stroke="#0F766E" strokeWidth="3" />
+      <path d="M70 78c0 22 36 22 36 0" fill="none" stroke="#C46B4A" strokeWidth="3" />
+      <path d="M254 78c0 22 36 22 36 0" fill="none" stroke="#C46B4A" strokeWidth="3" />
       <text x="88" y="70" textAnchor="middle" fontSize="16" fill="#134E4A">{visual.left}</text>
       <text x="272" y="70" textAnchor="middle" fontSize="16" fill="#134E4A">{visual.right}</text>
     </g>
@@ -115,7 +115,7 @@ function PercentBar({ visual }: { visual: Extract<VisualSpec, { kind: "percent" 
   return (
     <g>
       <rect x="30" y="52" width="300" height="36" rx="18" fill="#E7E5E4" />
-      <rect x="30" y="52" width={300 * (filled / 100)} height="36" rx="18" fill="#0F766E" />
+      <rect x="30" y="52" width={300 * (filled / 100)} height="36" rx="18" fill="#6E8B74" />
       <text x="180" y="118" textAnchor="middle" fontSize="16" fill="#134E4A">
         {visual.label} · {filled}%
       </text>
@@ -142,7 +142,7 @@ function Tape({ visual }: { visual: Extract<VisualSpec, { kind: "tape" }> }) {
                 width={Math.max(width - 3, 2)}
                 height="30"
                 rx="6"
-                fill={piece < filled ? "#4F46E5" : "#E7E5E4"}
+                fill={piece < filled ? "#E0A14A" : "#E7E1D6"}
               />
             ))}
           </g>
