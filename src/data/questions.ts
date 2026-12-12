@@ -9,21 +9,36 @@ export const QUESTIONS: Record<ConceptId, Question[]> = {
       prompt: "In the number 3.47, the digit 4 is in the tenths place. What is its value?",
       hint: "The first digit after the decimal point is worth tenths. Four tenths is 0.4.",
       expected: { value: 0.4 },
-      visual: { kind: "number-line", min: 3, max: 4, ticks: 10, highlights: [3.4] },
+      visual: {
+        kind: "place-value",
+        places: ["ones", "tenths", "hundredths"],
+        rows: [{ digits: ["3", "4", "7"], hot: 1 }],
+      },
     },
     {
       id: "pv-2",
       prompt: "Which is greater, 0.6 or 0.58? Say the greater number.",
       hint: "Six tenths is the same as 0.60. Compare 0.60 and 0.58.",
       expected: { value: 0.6 },
-      visual: { kind: "number-line", min: 0, max: 1, ticks: 10, highlights: [0.58, 0.6] },
+      visual: {
+        kind: "place-value",
+        places: ["ones", "tenths", "hundredths"],
+        rows: [
+          { digits: ["0", "6", "0"], hot: 1 },
+          { digits: ["0", "5", "8"], hot: 1 },
+        ],
+      },
     },
     {
       id: "pv-3",
       prompt: "What is four tenths written as a decimal?",
       hint: "Four out of ten is 0.4.",
       expected: { value: 0.4 },
-      visual: { kind: "tape", rows: [{ label: "tenths", parts: 10, filled: 4 }] },
+      visual: {
+        kind: "place-value",
+        places: ["ones", "tenths"],
+        rows: [{ digits: ["0", "4"], hot: 1 }],
+      },
     },
   ],
   "order-of-operations": [
@@ -55,7 +70,20 @@ export const QUESTIONS: Record<ConceptId, Question[]> = {
       prompt: "What is the least common multiple of 4 and 6?",
       hint: "Multiples of 4: 4, 8, 12. Multiples of 6: 6, 12. The first one they share is 12.",
       expected: { value: 12 },
-      visual: { kind: "tape", rows: [{ label: "4s", parts: 6, filled: 3 }, { label: "6s", parts: 6, filled: 2 }] },
+      visual: {
+        kind: "number-line",
+        min: 0,
+        max: 12,
+        ticks: 12,
+        highlights: [12],
+        hops: [
+          { from: 0, to: 4, lane: 0 },
+          { from: 4, to: 8, lane: 0 },
+          { from: 8, to: 12, lane: 0 },
+          { from: 0, to: 6, lane: 1 },
+          { from: 6, to: 12, lane: 1 },
+        ],
+      },
     },
     {
       id: "fm-2",

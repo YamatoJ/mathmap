@@ -80,6 +80,13 @@ export function TutorConsole({
   const [lit, setLit] = useState<ChoiceKey | null>(null);
   const [draft, setDraft] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [captionsOn, setCaptionsOn] = useState(true);
+  const [fullscreenOn, setFullscreenOn] = useState(
+    () => typeof document !== "undefined" && document.fullscreenElement != null,
+  );
+  const [canFullscreen, setCanFullscreen] = useState(
+    () => typeof document !== "undefined" && document.fullscreenEnabled === true,
+  );
   const prevState = useRef(state);
   const seenTick = useRef(0);
   const wantTeach = useRef(false);
@@ -161,6 +168,18 @@ export function TutorConsole({
     };
   }, [menuOpen]);
 
+  useEffect(() => {
+    const enabled = document.fullscreenEnabled === true;
+    setCanFullscreen(enabled);
+    if (!enabled) return;
+    function onChange() {
+      setFullscreenOn(document.fullscreenElement != null);
+    }
+    document.addEventListener("fullscreenchange", onChange);
+    onChange();
+    return () => document.removeEventListener("fullscreenchange", onChange);
+  }, []);
+
   const askingRef = useRef(asking);
   const choicesRef = useRef(choices);
   askingRef.current = asking;
@@ -233,6 +252,18 @@ export function TutorConsole({
 
   const talkLabel = liveStatus === "connecting" ? "Ada is joining" : connected ? (muted ? "Unmute" : "Mute") : "Talk with Ada";
   const lessonConcept = mextyId ?? invite;
+  const caption = spokenCaption(state, voiceMode);
+  const captionQuiet = caption == null || mood === "listening" || mood === "idle" || mood === "happy";
+  const captionPlaceholder = mood === "listening" || connected ? "Listening…" : "Ada hasn't spoken yet";
+
+  function toggleFullscreen() {
+    if (document.fullscreenEnabled !== true) return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen().catch(() => {});
+      return;
+    }
+    void document.documentElement.requestFullscreen().catch(() => {});
+  }
 
   return (
     <div className="flex h-dvh items-stretch justify-center overflow-hidden bg-paper p-2 sm:p-4 lg:p-8">
@@ -260,6 +291,17 @@ export function TutorConsole({
                 </span>
               )}
             </Thumb>
+            {canFullscreen && (
+              <button
+                type="button"
+                aria-label={fullscreenOn ? "Exit fullscreen" : "Fullscreen"}
+                aria-pressed={fullscreenOn}
+                onClick={toggleFullscreen}
+                className="grid h-8 w-8 place-items-center rounded-full text-[#6F675F]"
+              >
+                {fullscreenOn ? <CollapseIcon /> : <ExpandIcon />}
+              </button>
+            )}
             <div className="relative" ref={menuRef}>
               <button
                 type="button"
@@ -284,9 +326,18 @@ export function TutorConsole({
 
         <section className="relative flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[1.75rem] bg-[#FFFDF8] p-2 shadow-card ring-1 ring-[#EADFD2] sm:p-3" aria-label="Tutor stage">
           <div className="grid h-full min-h-0 grid-cols-[minmax(6.5rem,34%)_minmax(0,1fr)] gap-2">
-            <div className="min-h-0 min-w-0 overflow-hidden">
+            <div className="flex h-full min-h-0 min-w-0 flex-col items-center justify-center overflow-hidden [container-type:size]">
               <p className="sr-only">Ada</p>
-              <AdaAvatar mood={mood} voiceOn={voiceOn} facing />
+              <div className="aspect-[220/250] w-[min(100%,calc((100cqh-4.25rem)*0.88))] max-w-full shrink-0">
+                <AdaAvatar mood={mood} voiceOn={voiceOn} facing />
+              </div>
+              <LiveCaption
+                line={caption}
+                quiet={captionQuiet}
+                placeholder={captionPlaceholder}
+                on={captionsOn}
+                onToggle={() => setCaptionsOn((open) => !open)}
+              />
             </div>
             <div className="relative z-10 flex min-h-0 min-w-0 flex-col bg-[#FFFDF8]">
               <p className="shrink-0 text-xs font-semibold text-terracotta">{chip}</p>
@@ -299,17 +350,19 @@ export function TutorConsole({
                 ) : part === "teach" && teachFocus ? (
                   <div className="flex h-full min-h-0 flex-col gap-2">
                     <p className="line-clamp-2 shrink-0 font-display text-[clamp(1rem,2.5vh,1.55rem)] leading-snug text-ink">{state.lastTutorMessage}</p>
-                    <div className="notebook min-h-0 flex-1 overflow-hidden rounded-2xl py-2 pr-3">
-                      <p className="text-xs font-semibold text-terracotta">{conceptTitle(teachFocus.conceptId)}</p>
-                      <p className="mt-1 line-clamp-3 text-[clamp(0.9rem,2.2vh,1.15rem)] leading-snug text-ink">{teachFocus.hint}</p>
-                      <MathVisual visual={teachFocus.visual} className="mt-2 h-[clamp(3.25rem,16dvh,7.5rem)]" />
+                    <div className="notebook flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl py-2 pr-3">
+                      <p className="shrink-0 text-xs font-semibold text-terracotta">{conceptTitle(teachFocus.conceptId)}</p>
+                      <p className="mt-1 line-clamp-2 shrink-0 text-[clamp(0.9rem,2.2vh,1.15rem)] leading-snug text-ink">{teachFocus.hint}</p>
+                      <div className="mt-2 flex min-h-0 flex-1 items-center justify-center">
+                        <MathVisual visual={teachFocus.visual} className="h-full min-h-[min(220px,100%)] w-full" />
+                      </div>
                     </div>
                   </div>
                 ) : active ? (
                   <div className="flex h-full min-h-0 flex-col gap-1.5">
                     <p className="line-clamp-2 shrink-0 font-display text-[clamp(1rem,2.5vh,1.55rem)] leading-snug text-ink">{state.lastTutorMessage}</p>
-                    <div className="min-h-0 flex-1 overflow-hidden">
-                      <MathVisual visual={active.question.visual} className="h-full max-h-[clamp(3.25rem,18dvh,8rem)]" />
+                    <div className="flex min-h-0 flex-1 items-center justify-center overflow-hidden">
+                      <MathVisual visual={active.question.visual} className="h-full min-h-[min(220px,100%)] w-full" />
                     </div>
                     <p className="line-clamp-2 shrink-0 text-[clamp(0.85rem,2vh,1.05rem)] leading-snug text-[#3E362F]">{active.question.prompt}</p>
                     <div className="grid shrink-0 grid-cols-2 gap-1.5">
@@ -371,7 +424,7 @@ export function TutorConsole({
           </div>
 
           <div
-            className={`absolute inset-0 z-20 flex flex-col bg-[#FAF8F3]/96 p-3 transition-transform duration-300 motion-reduce:transition-none ${mapOpen ? "translate-x-0" : "pointer-events-none translate-x-full"}`}
+            className={`absolute inset-0 z-30 flex flex-col overflow-y-auto rounded-[inherit] bg-[#FFFDF8] p-3 transition-transform duration-300 motion-reduce:transition-none ${mapOpen ? "translate-x-0" : "pointer-events-none translate-x-full"}`}
             aria-hidden={!mapOpen}
           >
             <div className="mb-2 flex items-center justify-between gap-2">
@@ -507,6 +560,79 @@ function MapIcon() {
       <circle cx="16" cy="7" r="2.2" fill="#E0A14A" />
       <circle cx="12" cy="16" r="2.2" fill="#E08B78" />
       <path d="M8.5 9.2l2.2 5.2M14.6 8.6L13 14" stroke="#C4B6A6" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+function spokenCaption(state: DiagnosticState, voiceMode: VoiceMode): string | null {
+  if (voiceMode === "live") {
+    for (let index = state.transcript.length - 1; index >= 0; index -= 1) {
+      const entry = state.transcript[index];
+      if (entry.role === "ada" && entry.id.startsWith("live-")) return entry.text;
+    }
+    return null;
+  }
+  const local = state.speechTick > 0 ? state.lastTutorMessage.trim() : "";
+  return local || null;
+}
+
+function LiveCaption({
+  line,
+  quiet,
+  placeholder,
+  on,
+  onToggle,
+}: {
+  line: string | null;
+  quiet: boolean;
+  placeholder: string;
+  on: boolean;
+  onToggle: () => void;
+}) {
+  const scroller = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = scroller.current;
+    if (!node) return;
+    node.scrollTop = node.scrollHeight;
+  }, [line, on]);
+
+  return (
+    <div className="mt-1 flex h-[3.75rem] w-full shrink-0 items-end gap-1">
+      {on && (
+        <div
+          ref={scroller}
+          role="region"
+          aria-label="Live captions"
+          className="h-full min-w-0 flex-1 overflow-y-auto rounded-xl bg-sand px-2 py-1 text-xs leading-snug text-ink [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          <p className={quiet ? "text-[#6F675F]" : "text-ink"}>{line ?? placeholder}</p>
+        </div>
+      )}
+      <button
+        type="button"
+        aria-pressed={on}
+        aria-label={on ? "Hide captions" : "Show captions"}
+        onClick={onToggle}
+        className={`grid h-6 shrink-0 place-items-center rounded-full px-1.5 text-[10px] font-bold leading-none tracking-wide ${on ? "text-clay" : "text-[#6F675F]"}`}
+      >
+        CC
+      </button>
+    </div>
+  );
+}
+
+function ExpandIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 2H2v4M10 2h4v4M6 14H2v-4M10 14h4v-4" />
+    </svg>
+  );
+}
+
+function CollapseIcon() {
+  return (
+    <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 6h4V2M14 6h-4V2M2 10h4v4M14 10h-4v4" />
     </svg>
   );
 }
