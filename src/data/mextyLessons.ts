@@ -15,7 +15,7 @@ export const MEXTY_LESSONS: Record<ConceptId, MextyLesson> = Object.fromEntries(
       conceptId: concept.id,
       title: concept.title,
       summary: concept.summary,
-      localPath: `/mexty/${concept.id}/index.html`,
+      localPath: `/mexty/${concept.id}.html`,
     },
   ]),
 ) as Record<ConceptId, MextyLesson>;

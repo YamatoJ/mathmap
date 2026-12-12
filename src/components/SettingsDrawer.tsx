@@ -101,7 +101,7 @@ export function SettingsDrawer({
         <details id="mexty-links" ref={mextyRef} className="mt-6">
           <summary className="cursor-pointer text-sm font-bold text-stone-700">Mexty link</summary>
           <p className="mt-2 text-xs font-normal text-stone-500">
-            Optional. Paste a live Mexty workspace or block URL. The lesson stays in MathMap, and the modal adds an Open in Mexty link for the pitch.
+            Optional. Paste a live Mexty workspace or block URL. The lesson stays in 2 Sigma, and the modal adds an Open in Mexty link for the pitch.
           </p>
           <div className="mt-3 space-y-3">
             {CONCEPT_IDS.map((id) => (
