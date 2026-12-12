@@ -392,18 +392,16 @@ function appendLiveMessage(
   if (!clean) return state;
   const id = `live-${eventId}`;
   const conceptId = state.currentConceptId ?? undefined;
-  const lastTutorMessage = role === "ada" ? clean : state.lastTutorMessage;
   const existing = state.transcript.findIndex((entry) => entry.id === id);
   if (existing >= 0) {
     const transcript = state.transcript.slice();
     transcript[existing] = { ...transcript[existing], role, text: clean, conceptId };
-    return { ...state, transcript, lastTutorMessage };
+    return { ...state, transcript };
   }
   return {
     ...state,
     turn: state.turn + 1,
     transcript: [...state.transcript, { id, role, text: clean, conceptId }],
-    lastTutorMessage,
   };
 }
 

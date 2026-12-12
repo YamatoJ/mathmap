@@ -135,29 +135,4 @@ describe("adaptive diagnostic", () => {
     ]);
     expect(state.avatarMood).toBe("encouraging");
   });
-
-  it("shows the tutor's latest live line as the caption", () => {
-    let state = diagnosticReducer(createDiagnosticState(), {
-      type: "live-message",
-      eventId: 4,
-      role: "ada",
-      text: "Let's look at one half plus one fourth.",
-    });
-    expect(state.lastTutorMessage).toBe("Let's look at one half plus one fourth.");
-    state = diagnosticReducer(state, {
-      type: "live-message",
-      eventId: 4,
-      role: "ada",
-      text: "Let's look at one half plus one fourth. Picture the fourths.",
-    });
-    expect(state.lastTutorMessage).toContain("Picture the fourths");
-    const spoken = state.lastTutorMessage;
-    state = diagnosticReducer(state, {
-      type: "live-message",
-      eventId: 5,
-      role: "student",
-      text: "three fourths",
-    });
-    expect(state.lastTutorMessage).toBe(spoken);
-  });
 });

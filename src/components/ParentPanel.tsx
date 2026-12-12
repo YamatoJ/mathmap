@@ -6,7 +6,6 @@ import { buildSummary, lessonInvitation } from "@/lib/summary";
 export function ParentPanel({
   state,
   selected,
-  tutorName,
   onSelect,
   onLaunch,
   onBack,
@@ -15,7 +14,6 @@ export function ParentPanel({
 }: {
   state: DiagnosticState;
   selected: ConceptId | null;
-  tutorName: string;
   onSelect: (id: ConceptId) => void;
   onLaunch: (id: ConceptId) => void;
   onBack: () => void;
@@ -33,7 +31,7 @@ export function ParentPanel({
         <header className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <button type="button" onClick={onBack} className="text-sm font-semibold text-terracotta">
-              Back with {tutorName}
+              Back with Ada
             </button>
             <h2 className="font-display text-3xl text-ink">Parent map</h2>
           </div>
@@ -53,14 +51,14 @@ export function ParentPanel({
           <p className="mt-2 text-base leading-relaxed text-[#4A433C]">{note.next}</p>
           {launch && (
             <button type="button" onClick={() => onLaunch(launch)} className="mt-4 rounded-full bg-clay px-4 py-2.5 text-sm font-semibold text-[#FFF8F3]">
-              Visual Guide (Mexty)
+              Launch Mexty Mini-Lesson
             </button>
           )}
         </article>
 
         <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.8fr)]">
           <div className="rounded-3xl bg-white/80 p-4 shadow-soft">
-            <MasteryMap state={state} selected={selected} onSelect={onSelect} onGuide={onLaunch} />
+            <MasteryMap state={state} selected={selected} onSelect={onSelect} />
           </div>
           <aside className="rounded-3xl bg-white p-4 shadow-card lg:sticky lg:top-4">
             {selected && concept ? (
@@ -87,7 +85,7 @@ export function ParentPanel({
                   ))}
                 </div>
                 <button type="button" onClick={() => onLaunch(selected)} className="mt-4 rounded-full bg-clay px-4 py-2.5 text-sm font-semibold text-[#FFF8F3]">
-                  Visual Guide (Mexty)
+                  Start Mini-Lesson
                 </button>
               </div>
             ) : (

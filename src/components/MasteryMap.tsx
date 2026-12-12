@@ -7,13 +7,11 @@ export function MasteryMap({
   state,
   selected,
   onSelect,
-  onGuide,
   compact = false,
 }: {
   state: DiagnosticState;
   selected: ConceptId | null;
   onSelect: (id: ConceptId) => void;
-  onGuide?: (id: ConceptId) => void;
   compact?: boolean;
 }) {
   const layers = [0, 1, 2, 3, 4].map((layer) => CONCEPT_IDS.filter((id) => CONCEPTS[id].layer === layer));
@@ -36,25 +34,21 @@ export function MasteryMap({
                 const status = state.concepts[id].status;
                 const needs = prerequisitesOf(id);
                 return (
-                  <div
+                  <button
                     key={id}
+                    type="button"
+                    onClick={() => onSelect(id)}
+                    aria-pressed={selected === id}
                     className={`rounded-2xl px-2.5 py-2 text-left shadow-soft ${STATUS_TONE[status]} ${status === "in_progress" ? "map-live-card" : ""} ${selected === id ? "ring-2 ring-terracotta" : ""}`}
                   >
-                    <button type="button" onClick={() => onSelect(id)} aria-pressed={selected === id} className="w-full text-left">
-                      <span className="block font-display text-sm leading-tight">{CONCEPTS[id].short}</span>
-                      <span className="mt-0.5 block text-[11px]">{STATUS_LABEL[status]}</span>
-                      {!compact && needs.length > 0 && (
-                        <span className="mt-1 block text-[10px] leading-snug opacity-80">
-                          after {needs.map((need) => CONCEPTS[need].short).join(", ")}
-                        </span>
-                      )}
-                    </button>
-                    {onGuide && (
-                      <button type="button" onClick={() => onGuide(id)} className="mt-1 text-[10px] font-semibold text-terracotta">
-                        Visual Guide (Mexty)
-                      </button>
+                    <span className="block font-display text-sm leading-tight">{CONCEPTS[id].short}</span>
+                    <span className="mt-0.5 block text-[11px]">{STATUS_LABEL[status]}</span>
+                    {!compact && needs.length > 0 && (
+                      <span className="mt-1 block text-[10px] leading-snug opacity-80">
+                        after {needs.map((need) => CONCEPTS[need].short).join(", ")}
+                      </span>
                     )}
-                  </div>
+                  </button>
                 );
               })}
             </div>
