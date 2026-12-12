@@ -17,7 +17,7 @@ export function createDiagnosticState(): DiagnosticState {
     ],
     stepDownStack: [],
     traces: [],
-    avatarMood: "idle",
+    avatarMood: "happy",
     hintVisible: false,
     lastTutorMessage: WELCOME_MESSAGE,
     speechTick: 0,

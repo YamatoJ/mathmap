@@ -2,19 +2,19 @@
 
 import { ConversationProvider, useConversation } from "@elevenlabs/react";
 import { useEffect, useReducer, useRef, useState } from "react";
-import { KidSession } from "@/components/KidSession";
-import { MextyModal } from "@/components/MextyModal";
 import { ParentPanel } from "@/components/ParentPanel";
 import { SettingsDrawer } from "@/components/SettingsDrawer";
+import { TutorConsole } from "@/components/TutorConsole";
 import { diagnosticReducer } from "@/lib/adaptiveEngine";
 import { createDiagnosticState } from "@/lib/domain/initial";
 import type { AvatarMood, ConceptId } from "@/lib/domain/types";
-import { isAvatarMood } from "@/lib/domain/types";
+import { CONCEPT_IDS, isAvatarMood } from "@/lib/domain/types";
 import { DEFAULT_AGENT_ID } from "@/lib/elevenlabs";
 import { loadSettings, saveSettings, type MathMapSettings } from "@/lib/settings";
 import { speakText, stopSpeaking } from "@/lib/speak";
 
-type ViewMode = "split" | "kid" | "parent";
+type ViewMode = "room" | "parent";
+type SettingsFocus = "agent" | "mexty";
 type VoiceMode = "live" | "local";
 
 export default function MathMapApp() {
@@ -27,15 +27,18 @@ export default function MathMapApp() {
 
 function MathMapExperience() {
   const [state, dispatch] = useReducer(diagnosticReducer, null, () => createDiagnosticState());
-  const [view, setView] = useState<ViewMode>("split");
+  const [view, setView] = useState<ViewMode>("room");
   const [voiceMode, setVoiceMode] = useState<VoiceMode>("live");
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [settingsFocus, setSettingsFocus] = useState<SettingsFocus>("agent");
   const [settings, setSettings] = useState<MathMapSettings>(loadSettings);
   const [selected, setSelected] = useState<ConceptId | null>(null);
-  const [lesson, setLesson] = useState<ConceptId | null>(null);
+  const [mapOpen, setMapOpen] = useState(false);
+  const [lessonRequest, setLessonRequest] = useState<{ id: ConceptId; tick: number } | null>(null);
   const [liveError, setLiveError] = useState<string | null>(null);
-  const [ttsProvider, setTtsProvider] = useState<"elevenlabs" | "browser">("browser");
   const [ttsSpeaking, setTtsSpeaking] = useState(false);
+  const [pulse, setPulse] = useState(false);
+  const mappedRef = useRef(0);
   const lockUntil = useRef(0);
   const lockId = useRef(0);
   const settingsRef = useRef(settings);
@@ -48,7 +51,7 @@ function MathMapExperience() {
     if (voiceModeRef.current !== "live") return;
     const current = conversationRef.current;
     if (!current || current.status === "disconnected" || current.status === "error") {
-      dispatch({ type: "set-mood", mood: "idle" });
+      dispatch({ type: "set-mood", mood: "happy" });
       return;
     }
     const mood: AvatarMood = current.status === "connecting" ? "thinking" : current.isSpeaking ? "speaking" : "listening";
@@ -125,32 +128,15 @@ function MathMapExperience() {
   }, [settings]);
 
   useEffect(() => {
-    const headers: Record<string, string> = {};
-    if (settings.apiKey.trim()) headers["x-elevenlabs-key"] = settings.apiKey.trim();
-    let cancelled = false;
-    void fetch("/api/tts", { headers })
-      .then((response) => response.json())
-      .then((data: { provider?: string }) => {
-        if (!cancelled) setTtsProvider(data.provider === "elevenlabs" ? "elevenlabs" : "browser");
-      })
-      .catch(() => {
-        if (!cancelled) setTtsProvider("browser");
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [settings.apiKey]);
-
-  useEffect(() => {
     if (voiceMode !== "local" || state.speechTick === 0) return;
     let cancelled = false;
     const timer = window.setTimeout(() => {
       if (cancelled) return;
       void speakText(state.lastTutorMessage, settingsRef.current, {
-        onStart: () => setTtsSpeaking(true),
+        onStart: () => {
+          if (!cancelled) setTtsSpeaking(true);
+        },
         onEnd: () => setTtsSpeaking(false),
-      }).then((provider) => {
-        if (!cancelled) setTtsProvider(provider);
       });
     }, 40);
     return () => {
@@ -162,16 +148,48 @@ function MathMapExperience() {
   }, [state.speechTick, state.lastTutorMessage, voiceMode]);
 
   const displayMood: AvatarMood = voiceMode === "local" && ttsSpeaking ? "speaking" : state.avatarMood;
-  const voicePill =
-    voiceMode === "live" || ttsProvider === "elevenlabs" ? "Voice: ElevenLabs" : "Voice: Browser Fallback";
+  const mapped = CONCEPT_IDS.filter((id) => state.concepts[id].status !== "untested").length;
 
-  function chooseVoiceMode(mode: VoiceMode) {
-    setVoiceMode(mode);
-    if (mode === "local") {
-      if (conversation.status !== "disconnected") conversation.endSession();
-      stopSpeaking();
-      dispatch({ type: "start-local" });
+  useEffect(() => {
+    if (mapped > mappedRef.current) {
+      setPulse(true);
+      const timer = window.setTimeout(() => setPulse(false), 1400);
+      mappedRef.current = mapped;
+      return () => window.clearTimeout(timer);
     }
+    mappedRef.current = mapped;
+  }, [mapped]);
+
+  function beginPractice() {
+    setVoiceMode("local");
+    if (conversation.status !== "disconnected") conversation.endSession();
+    stopSpeaking();
+    dispatch({ type: "start-local" });
+  }
+
+  function openSettings(focus: SettingsFocus) {
+    setSettingsFocus(focus);
+    setSettingsOpen(true);
+  }
+
+  function loadSample() {
+    dispatch({ type: "load-sample" });
+    setSelected("factors-multiples");
+  }
+
+  function resetSession() {
+    if (conversation.status !== "disconnected") conversation.endSession();
+    stopSpeaking();
+    dispatch({ type: "reset" });
+    setSelected(null);
+    setLiveError(null);
+    setMapOpen(false);
+  }
+
+  function launchLesson(id: ConceptId) {
+    setLessonRequest((current) => ({ id, tick: (current?.tick ?? 0) + 1 }));
+    setMapOpen(false);
+    setView("room");
   }
 
   async function startLive() {
@@ -216,113 +234,68 @@ function MathMapExperience() {
     dispatch({ type: "hint" });
   }
 
-  function unsure() {
-    if (voiceMode === "live" && conversation.status === "connected") {
-      conversation.sendUserMessage("I'm not sure.");
-      return;
-    }
-    if (voiceMode === "live") setVoiceMode("local");
-    dispatch({ type: "utterance", text: "I'm not sure" });
-  }
-
   return (
-    <div className="flex h-screen flex-col">
-      <header className="z-20 shrink-0 border-b border-stone-200/80 bg-[#FAF9F5]/90 backdrop-blur">
-        <div className="flex flex-wrap items-center gap-3 px-4 py-3 sm:px-6">
-          <div className="mr-auto">
-            <h1 className="font-display text-2xl leading-none text-teal-900">MathMap</h1>
-            <p className="text-xs font-semibold uppercase tracking-wide text-stone-400">Grade 5–6 diagnostic</p>
-          </div>
-          <div className="flex rounded-full bg-white p-1 shadow-sm">
-            {(
-              [
-                ["split", "Split demo"],
-                ["kid", "Kid"],
-                ["parent", "Parent / tutor"],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => setView(id)}
-                className={`rounded-full px-3 py-1.5 text-sm font-bold ${view === id ? "bg-stone-900 text-white" : "text-stone-500"}`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-          <button
-            type="button"
-            onClick={() => {
-              dispatch({ type: "load-sample" });
-              setView("split");
-              setSelected("factors-multiples");
-            }}
-            className="rounded-full bg-amber-100 px-3 py-2 text-sm font-bold text-amber-950"
-          >
-            Load Sample Student
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              dispatch({ type: "view-report" });
-              setView("parent");
-            }}
-            className="rounded-full bg-white px-3 py-2 text-sm font-bold text-stone-700 shadow-sm"
-          >
-            View Parent Report
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              if (conversation.status !== "disconnected") conversation.endSession();
-              stopSpeaking();
-              dispatch({ type: "reset" });
-              setSelected(null);
-              setLiveError(null);
-            }}
-            className="rounded-full px-3 py-2 text-sm font-semibold text-stone-500"
-          >
-            Start over
-          </button>
-          <button type="button" onClick={() => setSettingsOpen(true)} className="rounded-full bg-teal-700 px-3 py-2 text-sm font-bold text-white">
-            Settings
-          </button>
-        </div>
-      </header>
-      <main className={`grid min-h-0 flex-1 overflow-y-auto lg:overflow-hidden ${view === "split" ? "lg:grid-cols-2" : ""}`}>
-        {view !== "parent" && (
-          <div className="min-h-0 lg:h-full lg:overflow-hidden">
-          <KidSession
+    <>
+      <h1 className="sr-only">MathMap</h1>
+      {view === "parent" ? (
+        <div className="h-dvh overflow-hidden bg-paper">
+          <ParentPanel
             state={state}
-            mood={displayMood}
-            voiceMode={voiceMode}
-            voicePill={voicePill}
-            liveStatus={conversation.status}
-            liveError={liveError}
-            onVoiceMode={chooseVoiceMode}
-            onStartLive={() => {
-              void startLive();
-            }}
-            onEndLive={() => conversation.endSession()}
-            onSubmit={submitText}
-            onHint={askHint}
-            onUnsure={unsure}
-            onTyping={() => {
-              if (conversation.status === "connected") conversation.sendUserActivity();
-            }}
+            selected={selected}
+            onSelect={setSelected}
+            onLaunch={launchLesson}
+            onBack={() => setView("room")}
+            onLoadSample={loadSample}
+            onReset={resetSession}
           />
-          </div>
-        )}
-        {view !== "kid" && (
-          <div className="min-h-0 lg:h-full lg:overflow-hidden">
-            <ParentPanel state={state} selected={selected} onSelect={setSelected} onLaunch={setLesson} />
-          </div>
-        )}
-      </main>
-      {settingsOpen && <SettingsDrawer settings={settings} onChange={setSettings} onClose={() => setSettingsOpen(false)} />}
-      {lesson && <MextyModal conceptId={lesson} customUrl={settings.mextyUrls[lesson]} onClose={() => setLesson(null)} />}
-    </div>
+        </div>
+      ) : (
+        <TutorConsole
+          state={state}
+          mood={displayMood}
+          voiceMode={voiceMode}
+          liveStatus={conversation.status}
+          liveError={liveError}
+          muted={conversation.isMuted}
+          mapped={mapped}
+          pulse={pulse}
+          mapOpen={mapOpen}
+          selected={selected}
+          requestedLesson={lessonRequest}
+          onStartLive={() => {
+            void startLive();
+          }}
+          onEndLive={() => conversation.endSession()}
+          onToggleMute={() => {
+            if (conversation.status === "connected") conversation.setMuted(!conversation.isMuted);
+          }}
+          onSubmit={submitText}
+          onHint={askHint}
+          onBegin={beginPractice}
+          onOpenMap={() => setMapOpen((open) => !open)}
+          onOpenParent={() => {
+            setMapOpen(false);
+            setView("parent");
+          }}
+          onSelect={setSelected}
+          onLoadSample={loadSample}
+          onReset={resetSession}
+          onOpenSettings={openSettings}
+          mextyUrls={settings.mextyUrls}
+          onTyping={() => {
+            if (conversation.status === "connected") conversation.sendUserActivity();
+          }}
+        />
+      )}
+      {settingsOpen && (
+        <SettingsDrawer
+          settings={settings}
+          focus={settingsFocus}
+          onChange={setSettings}
+          onClose={() => setSettingsOpen(false)}
+        />
+      )}
+    </>
   );
 }
 

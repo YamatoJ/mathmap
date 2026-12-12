@@ -25,6 +25,7 @@ export type MasteryStatus =
 
 export type AvatarMood =
   | "idle"
+  | "happy"
   | "listening"
   | "thinking"
   | "speaking"
@@ -107,6 +108,7 @@ export type Question = {
 
 export const AVATAR_MOODS: readonly AvatarMood[] = [
   "idle",
+  "happy",
   "listening",
   "thinking",
   "speaking",
@@ -117,7 +119,7 @@ export const AVATAR_MOODS: readonly AvatarMood[] = [
 export const QUESTION_LIMIT = 8;
 
 export const WELCOME_MESSAGE =
-  "Hi, I'm Ada. We'll explore a few math ideas together. There are no grades here — just a map of what you already know.";
+  "Hi, I'm Ada. Come sit with me. We'll talk through a few math ideas together, at your pace.";
 
 export function isConceptId(value: unknown): value is ConceptId {
   return typeof value === "string" && (CONCEPT_IDS as readonly string[]).includes(value);

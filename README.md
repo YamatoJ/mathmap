@@ -9,23 +9,23 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The default **Split demo** view shows the kid session beside the parent map.
+Open [http://localhost:3000](http://localhost:3000). The default view is the landscape **Tutor Console**: Ada on the left of one stage, thumb controls on both edges, and a teaching area that moves between a question and a lesson without leaving the conversation.
 
-- **Start Live Voice with Ada (ElevenLabs)** starts a public WebRTC conversation. No API key is required. The prefilled agent id is `agent_1701m9m8z48yef3tq8mzsvxfkvqe` (editable in Settings).
-- **Local / text practice** runs the on-device adaptive engine. Use the text box, Hint, or I'm not sure if the room is noisy. Hold to talk uses the browser speech recognizer.
-- **Load Sample Student** fills a finished map (strengths, a fraction root-gap chain, transcript, and lesson plan) without waiting for a session.
-- **View Parent Report** ends the adaptive pass and opens the tutor view.
+- The left **Talk** button starts a public WebRTC conversation. No API key is required. The prefilled agent id is `agent_1701m9m8z48yef3tq8mzsvxfkvqe` (editable from the corner menu as ElevenLabs Agent ID). Tap again to mute. **End** hangs up.
+- While a question is up, the right buttons are **A B C D**. Otherwise they are **Next**, **Explain**, **Mexty**, and **Topics**. A typed answer still works from the line under the stage.
+- **Mexty** opens the interactive lesson in the teaching area, beside Ada. **Topics** and the left **Parent map** button slide the live concept map over the stage. **Parent view** opens the grown-up map.
+- **Load Sample Student** and **Reset Session** live in the corner menu, and again on the parent map.
 
 ## ElevenLabs voice
 
 Live two-way voice uses `@elevenlabs/react` `useConversation` with `connectionType: "webrtc"`. The agent can call:
 
 - `record_concept_result` — updates a concept to `mastered`, `developing`, or `root_gap`, stores the student answer and note, and highlights `next_concept_id` as in progress.
-- `set_avatar_mood` — sets Ada to `idle`, `listening`, `thinking`, `speaking`, `celebrating`, or `encouraging`.
+- `set_avatar_mood` — sets Ada to `idle`, `happy`, `listening`, `thinking`, `speaking`, `celebrating`, or `encouraging`.
 
 While the session is connected, Ada’s mood also follows `conversation.isSpeaking` (speaking) and the connected waiting state (listening).
 
-Local practice speaks with ElevenLabs Text to Speech when a key is available, and falls back to `speechSynthesis` otherwise. The pill in the kid session reads **Voice: ElevenLabs** or **Voice: Browser Fallback**.
+Local practice speaks with ElevenLabs Text to Speech when a key is available, and falls back to `speechSynthesis` otherwise.
 
 Add a key in either place:
 
