@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Adding &amp; Subtracting Fractions · MathMap mini-lesson</title>
+<!-- MathMap fallback mini-lesson for concept "add-sub-fractions". Self-contained: no external files, fonts, or network calls.
+     Swap 1-for-1 with a Mexty standalone HTML export saved at the same path. -->
+<style>:root{
+  --bg:#FAF9F5; --card:#FFFFFF; --ink:#1F2937; --muted:#5B6472; --line:#E7E3D8;
+  --teal:#0F766E; --teal-soft:#CCFBF1; --indigo:#4F46E5; --indigo-soft:#E0E7FF;
+  --emerald:#059669; --emerald-soft:#D1FAE5; --amber:#B45309; --amber-soft:#FEF3C7;
+  --rose:#BE123C; --rose-soft:#FFE4E6;
+  --shadow:0 1px 2px rgba(31,41,55,.05), 0 8px 24px rgba(31,41,55,.06);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:ui-rounded,"Nunito","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.wrap{max-width:880px;margin:0 auto;padding:18px 16px 40px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--indigo-soft);color:var(--indigo);
+  font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.mascot{width:56px;height:56px;flex:none}
+h1{font-size:1.55rem;line-height:1.2;margin:0}
+.sub{margin:2px 0 0;color:var(--muted);font-size:.98rem}
+.steps{display:flex;gap:8px;margin:10px 0 16px;flex-wrap:wrap}
+.steps button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;
+  cursor:pointer;font-weight:600;font-size:.92rem;color:var(--muted);transition:.15s}
+.steps button[aria-current="step"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.steps button.done{border-color:var(--emerald);color:var(--emerald)}
+.steps button.done[aria-current="step"]{color:#fff;border-color:var(--teal)}
+.steps button.done::after{content:" ✓";color:var(--emerald)}
+.steps button.done[aria-current="step"]::after{color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px}
+.card h2{margin:0 0 6px;font-size:1.2rem}
+.lead{margin:0 0 14px;color:var(--muted)}
+.panel{display:none}
+.panel.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:9px 16px;cursor:pointer;
+  font-weight:700;transition:.15s;min-height:44px}
+.btn:hover:not(:disabled){border-color:var(--teal);transform:translateY(-1px)}
+.btn:focus-visible,.choice:focus-visible,.steps button:focus-visible,.chip:focus-visible{outline:3px solid var(--indigo-soft);outline-offset:2px}
+.btn.primary{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.indigo{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.small{padding:6px 12px;min-height:38px;font-size:.92rem}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;cursor:pointer;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.stage{background:#FCFBF7;border:1.5px dashed #DDD8C9;border-radius:14px;padding:14px;margin:12px 0}
+.coach{display:flex;gap:10px;align-items:flex-start;background:var(--amber-soft);border-radius:12px;padding:10px 14px;margin-top:12px}
+.coach .face{font-size:1.4rem;line-height:1.2}
+.coach p{margin:0}
+.feedback{margin-top:12px;border-radius:12px;padding:12px 14px;display:none}
+.feedback.show{display:block;animation:fade .2s ease}
+.feedback.good{background:var(--emerald-soft);color:#065F46}
+.feedback.try{background:var(--rose-soft);color:#9F1239}
+.feedback.hint{background:var(--indigo-soft);color:#3730A3}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:12px}
+.choice{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;cursor:pointer;font-weight:800;
+  font-size:1.2rem;min-height:56px;transition:.15s;display:flex;align-items:center;justify-content:center;gap:4px}
+.choice:hover:not(:disabled){border-color:var(--indigo);transform:translateY(-1px)}
+.choice.correct{border-color:var(--emerald);background:var(--emerald-soft)}
+.choice.wrong{border-color:#FDA4AF;background:var(--rose-soft);opacity:.8}
+.choice:disabled{cursor:default}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1;font-weight:800}
+.frac .n{padding:0 3px 2px;border-bottom:2.5px solid currentColor}
+.frac .d{padding:2px 3px 0}
+.qtext{font-size:1.15rem;font-weight:600;margin:4px 0 0}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.score{font-weight:700;color:var(--teal)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.88rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px;border:1px solid rgba(0,0,0,.08)}
+.celebrate{text-align:center;padding:10px 0;margin-top:14px;border-top:1px solid var(--line)}
+.celebrate .big{font-size:3rem}
+svg text{font-family:inherit}
+input[type=range]{accent-color:var(--teal);width:190px;height:32px}
+@media (max-width:520px){html,body{font-size:16px} h1{font-size:1.3rem} .card{padding:16px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}</style>
+</head>
+<body>
+<main class="wrap" data-concept="add-sub-fractions">
+  <header class="top">
+    <svg class="mascot" viewBox="0 0 64 64" role="img" aria-label="Ada the friendly math owl"><ellipse cx="32" cy="36" rx="22" ry="24" fill="#4F46E5"/><ellipse cx="32" cy="42" rx="14" ry="15" fill="#E0E7FF"/><circle cx="23" cy="28" r="9" fill="#fff"/><circle cx="41" cy="28" r="9" fill="#fff"/><circle cx="24" cy="29" r="4.2" fill="#1F2937"/><circle cx="40" cy="29" r="4.2" fill="#1F2937"/><circle cx="25.4" cy="27.6" r="1.4" fill="#fff"/><circle cx="41.4" cy="27.6" r="1.4" fill="#fff"/><path d="M32 33 l-4 5 h8 z" fill="#F59E0B"/><path d="M14 16 l6 6 M50 16 l-6 6" stroke="#4F46E5" stroke-width="5" stroke-linecap="round"/><path d="M25 58 l-3 4 M39 58 l3 4" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/></svg>
+    <div>
+      <span class="badge">Grade 5–6 · Fractions</span>
+      <h1>Adding &amp; Subtracting Fractions</h1>
+      <p class="sub">Use fraction bars to make unlike denominators match, then add or subtract.</p>
+    </div>
+  </header>
+  <nav class="steps" aria-label="Lesson steps">
+    <button type="button" data-step="0" aria-current="step">1 · Explore</button>
+    <button type="button" data-step="1">2 · Practice</button>
+    <button type="button" data-step="2">3 · Challenge</button>
+  </nav>
+
+  <section class="panel active" data-panel="0">
+    <div class="card">
+      <h2>Fraction bar lab</h2>
+      <p class="lead">Pick a problem. To add or subtract fractions, the pieces must be <b>the same size</b>. Tap <b>Make pieces the same size</b>, then add or take away the shaded pieces.</p>
+      <div class="row" role="group" aria-label="Choose a problem">
+        <button type="button" class="chip" data-prob="0" aria-pressed="true"><span class="frac"><span class="n">1</span><span class="d">2</span></span> + <span class="frac"><span class="n">1</span><span class="d">3</span></span></button>
+        <button type="button" class="chip" data-prob="1" aria-pressed="false"><span class="frac"><span class="n">1</span><span class="d">4</span></span> + <span class="frac"><span class="n">1</span><span class="d">6</span></span></button>
+        <button type="button" class="chip" data-prob="2" aria-pressed="false"><span class="frac"><span class="n">3</span><span class="d">4</span></span> − <span class="frac"><span class="n">1</span><span class="d">6</span></span></button>
+        <button type="button" class="chip" data-prob="3" aria-pressed="false"><span class="frac"><span class="n">2</span><span class="d">3</span></span> − <span class="frac"><span class="n">1</span><span class="d">4</span></span></button>
+      </div>
+      <div class="stage">
+        <svg id="asBars" viewBox="0 0 820 330" width="100%" role="img" aria-label="Fraction bars showing the two fractions and the result"></svg>
+      </div>
+      <div class="row">
+        <button type="button" class="btn indigo" id="asSame">Make pieces the same size</button>
+        <button type="button" class="btn primary" id="asDo" disabled>Add the pieces</button>
+        <button type="button" class="btn" id="asReset">↺ Reset</button>
+      </div>
+      <div class="coach"><span class="face" aria-hidden="true">🦉</span><p id="asCoach" aria-live="polite"></p></div>
+      <div class="nav"><span></span><button type="button" class="btn primary" data-goto="1">Next: Practice ➜</button></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="1">
+    <div class="card" id="asQ1" data-answer="1" data-step="1"
+         data-correct="Yes! The least common denominator of 4 and 6 is 12. 1/4 = 3/12 and 1/6 = 2/12, so 3/12 + 2/12 = 5/12."
+         data-wrong1="Careful! We can't just add the tops and bottoms. First make the pieces the same size: rewrite both fractions in twelfths."
+         data-wrong2="In twelfths: 1/4 = 3/12 and 1/6 = 2/12. Now add the tops: 3 + 2 = 5, so the answer is 5/12."
+         data-hint="Common denominator of 4 and 6 is 12. How many twelfths is 1/4? How many twelfths is 1/6?">
+      <h2>Practice: adding with unlike denominators</h2>
+      <p class="qtext">What is <span class="frac"><span class="n">1</span><span class="d">4</span></span> + <span class="frac"><span class="n">1</span><span class="d">6</span></span>?</p>
+      <div class="choices">
+        <button type="button" class="choice"><span class="frac"><span class="n">2</span><span class="d">10</span></span></button>
+        <button type="button" class="choice"><span class="frac"><span class="n">5</span><span class="d">12</span></span></button>
+        <button type="button" class="choice"><span class="frac"><span class="n">2</span><span class="d">24</span></span></button>
+        <button type="button" class="choice"><span class="frac"><span class="n">1</span><span class="d">5</span></span></button>
+      </div>
+      <div class="feedback" role="status" aria-live="polite"></div>
+      <div class="nav"><button type="button" class="btn small" data-hint>💡 Hint</button><button type="button" class="btn primary" data-goto="2" data-next hidden>Next: Challenge ➜</button></div>
+    </div>
+  </section>
+
+  <section class="panel" data-panel="2">
+    <div class="card" id="asQ2" data-answer="3" data-step="2"
+         data-correct="Brilliant! 5/6 = 10/12 and 1/4 = 3/12. Then 10/12 − 3/12 = 7/12."
+         data-wrong1="Almost! Rewrite both fractions with the common denominator 12 before subtracting."
+         data-wrong2="5/6 = 10/12 and 1/4 = 3/12. Subtract the tops: 10 − 3 = 7, so the answer is 7/12."
+         data-hint="The least common denominator of 6 and 4 is 12. Convert both fractions to twelfths, then subtract.">
+      <h2>Challenge: subtracting with unlike denominators</h2>
+      <p class="qtext">Mia has <span class="frac"><span class="n">5</span><span class="d">6</span></span> of a pizza and gives <span class="frac"><span class="n">1</span><span class="d">4</span></span> of a <i>whole</i> pizza to her brother. What fraction of the whole pizza is left?</p>
+      <div class="choices">
+        <button type="button" class="choice"><span class="frac"><span class="n">4</span><span class="d">2</span></span></button>
+        <button type="button" class="choice"><span class="frac"><span class="n">4</span><span class="d">6</span></span></button>
+        <button type="button" class="choice"><span class="frac"><span class="n">1</span><span class="d">3</span></span></button>
+        <button type="button" class="choice"><span class="frac"><span class="n">7</span><span class="d">12</span></span></button>
+      </div>
+      <div class="feedback" role="status" aria-live="polite"></div>
+      <div class="nav"><button type="button" class="btn small" data-hint>💡 Hint</button><span></span></div>
+      <div id="finish" class="celebrate" hidden>
+        <div class="big" aria-hidden="true">🎉</div>
+        <h2>Lesson complete!</h2>
+        <p class="score" id="finalScore"></p>
+        <p>Remember the three steps: same-size pieces → add or subtract the tops → simplify if you can. Awesome work!</p>
+        <button type="button" class="btn" data-goto="0">↺ Explore again</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+<script>
+(function(){
+"use strict";
+var CONCEPT = "add-sub-fractions";
+var steps = Array.prototype.slice.call(document.querySelectorAll(".steps button"));
+var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+var results = {};
+function post(event, detail){
+  try { if (window.parent && window.parent !== window) window.parent.postMessage(Object.assign({ source: "mathmap-lesson", conceptId: CONCEPT, event: event }, detail || {}), "*"); } catch (e) {}
+}
+function go(i){
+  panels.forEach(function(p, k){ p.classList.toggle("active", k === i); });
+  steps.forEach(function(b, k){ if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); });
+  post("step", { step: i });
+  try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (e) { window.scrollTo(0, 0); }
+}
+steps.forEach(function(b){ b.addEventListener("click", function(){ go(+b.dataset.step); }); });
+document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener("click", function(){ go(+b.dataset.goto); }); });
+function fb(el, kind, html){ el.className = "feedback show " + kind; el.innerHTML = html; }
+function markDone(step){ steps.forEach(function(b){ if (+b.dataset.step === step) b.classList.add("done"); }); }
+function checkDone(){
+  var ids = Object.keys(results);
+  if (ids.length < 2) return;
+  var score = ids.filter(function(k){ return results[k]; }).length;
+  var s = document.getElementById("finalScore");
+  if (s) s.textContent = score + " of 2 solved on the first try";
+  var fin = document.getElementById("finish");
+  if (fin && fin.hidden){ fin.hidden = false; post("completed", { score: score, total: 2 }); }
+}
+function revealNext(box){ var nx = box.querySelector("[data-next]"); if (nx) nx.hidden = false; }
+// Multiple-choice guided question. data-answer holds the correct index.
+function setupChoice(qid){
+  var box = document.getElementById(qid);
+  var answer = +box.dataset.answer;
+  var choices = Array.prototype.slice.call(box.querySelectorAll(".choice"));
+  var out = box.querySelector(".feedback");
+  var hintBtn = box.querySelector("[data-hint]");
+  var tries = 0, solved = false;
+  choices.forEach(function(c, i){
+    c.addEventListener("click", function(){
+      if (solved) return;
+      if (i === answer){
+        solved = true;
+        c.classList.add("correct");
+        choices.forEach(function(x){ x.disabled = true; });
+        var first = tries === 0;
+        results[qid] = first;
+        fb(out, "good", (first ? "🌟 " : "✅ ") + box.dataset.correct + (first ? "" : " You kept going — that is how mathematicians work!"));
+        markDone(+box.dataset.step);
+        revealNext(box);
+        post("answer", { question: qid, correct: true, firstTry: first });
+        checkDone();
+      } else {
+        tries++;
+        c.classList.add("wrong"); c.disabled = true;
+        if (tries === 1) fb(out, "try", "💪 " + box.dataset.wrong1);
+        else {
+          fb(out, "hint", "🔎 " + box.dataset.wrong2);
+          choices.forEach(function(x, k){ if (k === answer) x.classList.add("correct"); x.disabled = true; });
+          solved = true; results[qid] = false;
+          revealNext(box);
+          post("answer", { question: qid, correct: false, firstTry: false });
+          checkDone();
+        }
+      }
+    });
+  });
+  if (hintBtn) hintBtn.addEventListener("click", function(){ if (!solved) fb(out, "hint", "💡 " + box.dataset.hint); });
+}
+
+var probs = [
+  { a: [1, 2], b: [1, 3], op: "+" },
+  { a: [1, 4], b: [1, 6], op: "+" },
+  { a: [3, 4], b: [1, 6], op: "-" },
+  { a: [2, 3], b: [1, 4], op: "-" }
+];
+var cur = 0, same = false, done = false;
+var svg = document.getElementById("asBars");
+var coach = document.getElementById("asCoach");
+var btnSame = document.getElementById("asSame");
+var btnDo = document.getElementById("asDo");
+function gcd(a, b){ while (b) { var t = b; b = a % b; a = t; } return a; }
+function lcm(a, b){ return a * b / gcd(a, b); }
+function F(n, d){ return '<span class="frac"><span class="n">' + n + '</span><span class="d">' + d + '</span></span>'; }
+function draw(){
+  var p = probs[cur], L = lcm(p.a[1], p.b[1]);
+  var an = same ? p.a[0] * L / p.a[1] : p.a[0], ad = same ? L : p.a[1];
+  var bn = same ? p.b[0] * L / p.b[1] : p.b[0], bd = same ? L : p.b[1];
+  var x0 = 120, w = 670;
+  function bar(parts, shaded, y, color, label, sub){
+    var s = '<text x="105" y="' + (y + 30) + '" text-anchor="end" font-size="20" font-weight="800" fill="' + color + '">' + label + '</text>';
+    if (sub) s += '<text x="105" y="' + (y + 50) + '" text-anchor="end" font-size="13" fill="#5B6472">' + sub + '</text>';
+    for (var i = 0; i < parts; i++){
+      s += '<rect x="' + (x0 + w * i / parts) + '" y="' + y + '" width="' + (w / parts) + '" height="56" fill="' + (i < shaded ? color : "#fff") + '" fill-opacity="' + (i < shaded ? 0.75 : 1) + '" stroke="' + color + '" stroke-width="2"/>';
+    }
+    return s;
+  }
+  function lab(n, d){ return n + "/" + d; }
+  var s = "";
+  s += bar(ad, an, 20, "#4F46E5", lab(an, ad), same && ad !== p.a[1] ? "= " + lab(p.a[0], p.a[1]) : "");
+  s += '<text x="' + (x0 + w / 2) + '" y="112" text-anchor="middle" font-size="26" font-weight="800" fill="#1F2937">' + (p.op === "+" ? "+" : "−") + '</text>';
+  s += bar(bd, bn, 124, "#0F766E", lab(bn, bd), same && bd !== p.b[1] ? "= " + lab(p.b[0], p.b[1]) : "");
+  // result
+  var rn = p.op === "+" ? an + bn : an - bn;
+  s += '<line x1="' + x0 + '" y1="206" x2="' + (x0 + w) + '" y2="206" stroke="#9CA3AF" stroke-width="3"/>';
+  if (done) {
+    var g = gcd(rn, L), sn = rn / g, sd = L / g;
+    if (p.op === "+") {
+      s += bar(L, rn, 232, "#059669", lab(rn, L), sn !== rn ? "= " + lab(sn, sd) : "");
+    } else {
+      // show original first fraction's pieces, with removed ones hatched
+      s += '<text x="105" y="262" text-anchor="end" font-size="20" font-weight="800" fill="#059669">' + lab(rn, L) + '</text>';
+      if (sn !== rn) s += '<text x="105" y="282" text-anchor="end" font-size="13" fill="#5B6472">= ' + lab(sn, sd) + '</text>';
+      for (var i = 0; i < L; i++){
+        var fill = i < rn ? "#059669" : (i < an ? "#FCA5A5" : "#fff");
+        s += '<rect x="' + (x0 + w * i / L) + '" y="232" width="' + (w / L) + '" height="56" fill="' + fill + '" fill-opacity="' + (i < an ? 0.75 : 1) + '" stroke="#059669" stroke-width="2"/>';
+        if (i >= rn && i < an) {
+          var cx = x0 + w * (i + 0.5) / L;
+          s += '<text x="' + cx + '" y="268" text-anchor="middle" font-size="22" fill="#9F1239">✕</text>';
+        }
+      }
+    }
+    s += '<text x="' + (x0 + w) + '" y="318" text-anchor="end" font-size="17" font-weight="800" fill="#065F46">' +
+      lab(p.a[0], p.a[1]) + (p.op === "+" ? " + " : " − ") + lab(p.b[0], p.b[1]) + " = " + lab(rn, L) + (sn !== rn ? " = " + lab(sn, sd) : "") + '</text>';
+  } else {
+    s += '<text x="105" y="262" text-anchor="end" font-size="20" font-weight="800" fill="#9CA3AF">?</text>';
+    s += '<rect x="' + x0 + '" y="232" width="' + w + '" height="56" fill="#fff" stroke="#D1D5DB" stroke-width="2" stroke-dasharray="8 6"/>';
+  }
+  svg.innerHTML = s;
+
+  var opw = p.op === "+" ? "add" : "subtract";
+  btnDo.textContent = p.op === "+" ? "Add the pieces" : "Take away the pieces";
+  btnSame.disabled = same; btnDo.disabled = !same || done;
+  if (done) {
+    coach.innerHTML = "🌟 You did it! With pieces of the same size we can " + opw + " the <b>top numbers</b> and keep the bottom number.";
+  } else if (same) {
+    coach.innerHTML = "Both fractions are now in <b>" + L + "ths</b>: " + F(an, ad) + " and " + F(bn, bd) + ". The pieces are the same size, so now you can " + opw + " them!";
+  } else {
+    coach.innerHTML = "The top bar is split into <b>" + p.a[1] + "</b> pieces and the bottom bar into <b>" + p.b[1] + "</b>. The pieces are different sizes, so we can't " + opw + " them yet. The least common denominator is <b>" + L + "</b>.";
+  }
+}
+btnSame.addEventListener("click", function(){ same = true; draw(); });
+btnDo.addEventListener("click", function(){ if (same) { done = true; draw(); } });
+document.getElementById("asReset").addEventListener("click", function(){ same = false; done = false; draw(); });
+document.querySelectorAll("[data-prob]").forEach(function(c){
+  c.addEventListener("click", function(){
+    cur = +c.dataset.prob; same = false; done = false;
+    document.querySelectorAll("[data-prob]").forEach(function(x){ x.setAttribute("aria-pressed", x === c ? "true" : "false"); });
+    draw();
+  });
+});
+setupChoice("asQ1"); setupChoice("asQ2");
+draw();
+
+post("ready", {});
+})();
+</script>
+</body>
+</html>
